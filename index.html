@@ -215,7 +215,11 @@
       position: fixed;
       inset: 0 0 auto 0;
       z-index: 1000;
-      transition: .3s ease;
+      transition: transform .35s ease, background .3s ease;
+    }
+
+    .topbar.nav-hidden {
+      transform: translateY(-110%);
     }
 
     .topbar.scrolled {
@@ -276,18 +280,45 @@
     .nav-links a:not(.btn):hover { color: var(--cream); }
 
     .menu-toggle {
-      width: 48px;
-      height: 48px;
+      width: 54px;
+      height: 54px;
       display: none;
       place-items: center;
       border: 1px solid var(--line);
       border-radius: 50%;
-      background: rgba(0,0,0,.25);
+      background: rgba(255,255,255,.05);
       color: white;
       cursor: pointer;
       opacity: 1;
-      transition: opacity .2s ease, visibility .2s ease;
+      padding: 0;
+      transition: opacity .2s ease, visibility .2s ease, border-color .25s ease, background .25s ease;
     }
+
+    .menu-toggle:hover {
+      border-color: rgba(217,197,165,.5);
+      background: rgba(217,197,165,.1);
+    }
+
+    .menu-toggle-bars {
+      position: relative;
+      width: 22px;
+      height: 16px;
+    }
+
+    .menu-toggle-bars span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--cream);
+    }
+
+    .menu-toggle-bars span:nth-child(1) { top: 0; }
+    .menu-toggle-bars span:nth-child(2) { top: 7px; width: 70%; transition: width .25s ease; }
+    .menu-toggle-bars span:nth-child(3) { top: 14px; }
+
+    .menu-toggle:hover .menu-toggle-bars span:nth-child(2) { width: 100%; }
 
     body.menu-open .menu-toggle {
       opacity: 0;
@@ -437,14 +468,17 @@
       margin-top: 90px;
     }
 
-    .media-card img {
+    .media-card img,
+    .media-card video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
       transition: transform .6s ease;
     }
 
-    .media-card:hover img { transform: scale(1.035); }
+    .media-card:hover img,
+    .media-card:hover video { transform: scale(1.035); }
 
     .media-label {
       position: absolute;
@@ -586,10 +620,71 @@
     }
 
     .experience-image {
+      position: relative;
       min-height: 650px;
-      background:
-        linear-gradient(0deg, rgba(0,0,0,.15), rgba(0,0,0,.05)),
-        url("https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788027/IMG_9094_bmpihy.jpg") center/cover;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .experience-image-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cafe-video-window {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      width: 150px;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      border: 3px solid rgba(255,255,255,.9);
+      box-shadow: 0 18px 40px rgba(0,0,0,.4);
+      z-index: 2;
+    }
+
+    .cafe-video-window img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cafe-video-tag {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(10,10,10,.55);
+      backdrop-filter: blur(6px);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .cafe-video-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d9c5a5;
+    }
+
+    @media (max-width: 640px) {
+      .cafe-video-window { width: 108px; right: 14px; bottom: 14px; border-width: 2px; border-radius: 14px; }
+      .cafe-video-tag { font-size: .55rem; padding: 3px 7px; }
     }
 
     .experience-copy {
@@ -914,8 +1009,26 @@
       .hero-meta div { border-bottom: 1px solid rgba(255,255,255,.13); padding-bottom: 15px; }
       .hero-actions .btn { width: 100%; }
       .section-head { gap: 20px; }
-      .intro-media { grid-template-columns: 1fr; }
-      .media-card, .media-card.small { min-height: 420px; margin-top: 0; }
+      .intro-media { grid-template-columns: 1fr; gap: 0; padding: 6px 0 26px; }
+      .media-card, .media-card.small { min-height: 380px; margin-top: 0; }
+      .media-card {
+        width: 92%;
+        transform: rotate(-3.5deg);
+        position: relative;
+        z-index: 2;
+        margin-left: 0;
+      }
+      .media-card.small {
+        width: 88%;
+        min-height: 330px;
+        margin-left: auto;
+        margin-top: -46px;
+        transform: rotate(3deg);
+        position: relative;
+        z-index: 1;
+      }
+      .media-card:hover img,
+      .media-card:hover video { transform: none; }
       .service-card, .service-card.large { grid-column: span 12; min-height: 500px; }
       .process-grid { grid-template-columns: 1fr; }
       .process-step { border-right: 0; border-bottom: 1px solid var(--line); min-height: 210px; }
@@ -1559,17 +1672,28 @@
       border-radius: 50%;
       z-index: 9999;
       cursor: pointer;
-      border: 1px solid rgba(255,255,255,.14);
-      background: var(--bg);
-      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+      border: none;
+      background: transparent;
+      box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       padding: 0;
-      transition: transform .25s ease, box-shadow .25s ease;
+      transition: transform .25s ease;
     }
-    .ai-chat-fab:hover { transform: scale(1.06); box-shadow: 0 22px 50px rgba(0,0,0,.55); }
+    .ai-chat-fab:hover { transform: scale(1.06); }
+    .ai-chat-fab-avatar {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14);
+      background: var(--bg);
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+      transition: box-shadow .25s ease;
+    }
+    .ai-chat-fab:hover .ai-chat-fab-avatar { box-shadow: 0 22px 50px rgba(0,0,0,.55); }
     .ai-chat-fab img {
       width: 100%;
       height: 100%;
@@ -1592,13 +1716,14 @@
     }
     .ai-chat-fab-dot {
       position: absolute;
-      top: 2px;
-      right: 2px;
-      width: 13px;
-      height: 13px;
+      top: -3px;
+      right: -3px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: #5fd97a;
-      border: 2px solid #0a0a0a;
+      border: 2.5px solid #0a0a0a;
+      z-index: 2;
     }
     .ai-chat-fab.hidden-fab { transform: scale(0); opacity: 0; pointer-events: none; }
 
@@ -1976,6 +2101,119 @@
       .gallery-lightbox-prev { left: 10px; }
       .gallery-lightbox-next { right: 10px; }
     }
+    /* ---------- Modal "Quiénes somos" ---------- */
+    .about-modal-cover{
+      position:relative;
+      width:100%;
+      height:clamp(220px,38vw,420px);
+      overflow:hidden;
+      border-bottom:1px solid var(--line);
+    }
+    .about-modal-cover img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .about-modal-cover::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(11,11,11,.92) 96%);
+    }
+    .about-modal-cover-text{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      padding:26px clamp(20px,4vw,40px) 24px;
+      z-index:2;
+    }
+    .about-modal-cover-text .eyebrow{ margin-bottom:8px; }
+    .about-modal-cover-text h3{
+      font-size:clamp(1.5rem,3.2vw,2.4rem);
+      margin:0;
+      color:#fff;
+    }
+    .about-modal-body{
+      width:min(calc(100% - 40px),var(--max));
+      margin:0 auto;
+      padding:38px 0 10px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:44px;
+      align-items:start;
+    }
+    .about-modal-copy .eyebrow{ margin-bottom:10px; }
+    .about-modal-copy h2{
+      font-size:clamp(1.7rem,3vw,2.5rem);
+      margin-bottom:16px;
+    }
+    .about-modal-copy p{
+      color:var(--cream-soft);
+      line-height:1.65;
+      margin-bottom:16px;
+    }
+    .about-modal-copy p:last-child{ margin-bottom:0; }
+    .about-modal-photo{
+      position:relative;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      aspect-ratio:4/5;
+    }
+    .about-modal-photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .about-modal-photo-caption{
+      position:absolute;
+      left:0; right:0; bottom:0;
+      padding:16px 18px;
+      background:linear-gradient(180deg, transparent, rgba(0,0,0,.82));
+      font-size:.82rem;
+      letter-spacing:.02em;
+      color:var(--cream);
+    }
+    .about-modal-blocks{
+      width:min(calc(100% - 40px),var(--max));
+      margin:38px auto 20px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+    .about-modal-block{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:24px 22px;
+      background:rgba(255,255,255,.02);
+    }
+    .about-modal-block h4{
+      font-size:1.05rem;
+      color:var(--cream);
+      margin-bottom:10px;
+    }
+    .about-modal-block p{
+      color:var(--cream-soft);
+      font-size:.92rem;
+      line-height:1.6;
+      margin:0;
+    }
+    @media (max-width: 860px) {
+      .about-modal-body{
+        grid-template-columns:1fr;
+        gap:28px;
+        padding:28px 0 6px;
+      }
+      .about-modal-photo{
+        aspect-ratio:16/10;
+        max-width:420px;
+      }
+      .about-modal-blocks{
+        grid-template-columns:1fr;
+        margin:24px auto 16px;
+      }
+    }
 </style>
 </head>
 
@@ -1988,6 +2226,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#" id="openAboutModalDesktop">Quiénes somos</a>
         <a href="#servicios">Servicios</a>
         <a href="#experiencia">Café</a>
         <a href="#cursos">Cursos</a>
@@ -1996,13 +2235,18 @@
         <a href="#contacto" class="btn btn-primary">Reservar hora</a>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <span class="menu-toggle-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
     </div>
   </header>
 
   <div class="mobile-menu" id="mobileMenu">
     <button class="close-menu" id="closeMenu" aria-label="Cerrar menú">×</button>
     <nav>
+      <a href="#" id="openAboutModal">Quiénes somos</a>
       <a href="#servicios">Servicios</a>
       <a href="#experiencia">Café</a>
       <a href="#cursos">Cursos</a>
@@ -2081,12 +2325,14 @@
 
         <div class="intro-media">
           <figure class="media-card reveal">
-            <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1200&q=86" alt="Proceso profesional de detailing automotriz" loading="lazy">
-            <figcaption class="media-label">Procesos técnicos, iluminación correcta y atención personalizada.</figcaption>
+            <video id="conceptVideo" autoplay muted loop playsinline preload="auto">
+              <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/f_auto,q_auto/v1784796425/86D5EF77-4579-442C-AF49-44FC0AB0BEC9_tkve3y.mp4" type="video/mp4">
+            </video>
+            <figcaption class="media-label">Resultados que se aprecian en cada superficie.</figcaption>
           </figure>
           <figure class="media-card small reveal">
-            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=86" alt="Vehículo premium terminado" loading="lazy">
-            <figcaption class="media-label">Resultados que se aprecian en cada superficie.</figcaption>
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784796381/IMG_9111_gvnmcg.jpg" alt="Proceso profesional de detailing automotriz" loading="lazy">
+            <figcaption class="media-label">Procesos técnicos, iluminación correcta y atención personalizada.</figcaption>
           </figure>
         </div>
       </div>
@@ -2165,7 +2411,15 @@
     <section class="section" id="experiencia">
       <div class="container">
         <div class="experience reveal">
-          <div class="experience-image" role="img" aria-label="Café del estudio"></div>
+          <div class="experience-image" role="img" aria-label="Café del estudio">
+            <video id="cafeVideo" class="experience-image-video" autoplay muted loop playsinline preload="none">
+              <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/f_auto,q_auto/v1784795843/627A9BFF-7C8E-42BE-965B-BE38275C49CA_vzven7.mp4" type="video/mp4">
+            </video>
+            <div class="cafe-video-window">
+              <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788027/IMG_9094_bmpihy.jpg" alt="Café del estudio 911 Detailing" loading="lazy">
+              <span class="cafe-video-tag">Nuestro café</span>
+            </div>
+          </div>
           <div class="experience-copy">
             <span class="eyebrow">Detailing & café</span>
             <h2>Tu vehículo entra al estudio. Tú puedes quedarte por el café.</h2>
@@ -2469,13 +2723,25 @@
       const closeMenu = document.getElementById('closeMenu');
       const mobileLinks = mobileMenu.querySelectorAll('a');
 
+      let lastScrollY = window.scrollY;
       window.addEventListener('scroll', () => {
-        topbar.classList.toggle('scrolled', window.scrollY > 30);
-      });
+        const currentY = window.scrollY;
+        topbar.classList.toggle('scrolled', currentY > 30);
+
+        if (!document.body.classList.contains('menu-open')) {
+          if (currentY > lastScrollY && currentY > 140) {
+            topbar.classList.add('nav-hidden');
+          } else {
+            topbar.classList.remove('nav-hidden');
+          }
+        }
+        lastScrollY = currentY;
+      }, { passive: true });
 
       const openMenu = () => {
         mobileMenu.classList.add('open');
         document.body.classList.add('menu-open');
+        topbar.classList.remove('nav-hidden');
       };
 
       const closeMobileMenu = () => {
@@ -2497,10 +2763,87 @@
       }, { threshold: 0.12 });
 
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Video de café: se reproduce solo mientras la sección está a la vista.
+      const cafeVideo = document.getElementById('cafeVideo');
+      const cafeSection = document.getElementById('experiencia');
+      if (cafeVideo && cafeSection) {
+        const cafeObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              cafeVideo.play().catch(() => {});
+            } else {
+              cafeVideo.pause();
+            }
+          });
+        }, { threshold: 0.35 });
+        cafeObserver.observe(cafeSection);
+      }
       document.getElementById('year').textContent = new Date().getFullYear();
     } catch (err) {
       console.error('Error en script de navegación/menú:', err);
     }
+  </script>
+
+  <script>
+    // Script independiente y aislado para el modal "Quiénes somos".
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const aboutModal = document.getElementById('aboutModal');
+        const aboutOpeners = [
+          document.getElementById('openAboutModal'),
+          document.getElementById('openAboutModalDesktop')
+        ].filter(Boolean);
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenuBtn = document.getElementById('closeMenu');
+
+        if (aboutModal && aboutOpeners.length) {
+          function openAboutModal(event) {
+            if (event) event.preventDefault();
+            // Si el link se abrió desde el menú hamburguer, lo cerramos primero.
+            if (mobileMenu && mobileMenu.classList.contains('open')) {
+              mobileMenu.classList.remove('open');
+              if (closeMenuBtn) closeMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+            aboutModal.classList.add('open');
+            aboutModal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('menu-open');
+          }
+
+          function closeAboutModal() {
+            aboutModal.classList.remove('open');
+            aboutModal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('menu-open');
+          }
+
+          aboutOpeners.forEach(btn => btn.addEventListener('click', openAboutModal));
+
+          aboutModal.querySelectorAll('[data-close-about]').forEach(el => {
+            el.addEventListener('click', closeAboutModal);
+          });
+
+          aboutModal.addEventListener('click', event => {
+            if (event.target.closest('[data-close-about]')) closeAboutModal();
+          });
+
+          document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && aboutModal.classList.contains('open')) {
+              closeAboutModal();
+            }
+          });
+
+          const aboutContent = aboutModal.querySelector('.services-modal-content');
+          const aboutHeader = document.getElementById('aboutModalHeader');
+          if (aboutContent && aboutHeader) {
+            aboutContent.addEventListener('scroll', () => {
+              aboutHeader.classList.toggle('is-collapsed', aboutContent.scrollTop > 24);
+            });
+          }
+        }
+      } catch (err) {
+        console.error('Error en script del modal Quiénes somos:', err);
+      }
+    });
   </script>
 
   <script>
@@ -2639,6 +2982,65 @@
       }
     });
   </script>
+
+  <div class="services-modal" id="aboutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="services-modal-backdrop" data-close-about></div>
+    <div class="services-modal-panel">
+      <div class="services-modal-header" id="aboutModalHeader">
+        <div class="services-modal-header-text">
+          <span class="eyebrow">911 Detailing</span>
+          <h2 id="aboutModalTitle">Quiénes somos.</h2>
+        </div>
+        <button class="services-modal-close" type="button" aria-label="Cerrar" data-close-about>×</button>
+      </div>
+
+      <div class="services-modal-content">
+        <div class="about-modal-cover">
+          <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1784788027/IMG_9094_bmpihy.jpg" alt="Estudio 911 Detailing en Puerto Varas" loading="lazy">
+          <div class="about-modal-cover-text">
+            <span class="eyebrow">Detailing automotriz & café · Puerto Varas</span>
+            <h3>Un espacio pensado para cuidar cada detalle.</h3>
+          </div>
+        </div>
+
+        <div class="about-modal-body">
+          <div class="about-modal-copy">
+            <span class="eyebrow">Quiénes somos</span>
+            <h2>Detailing de precisión, con estándar de taller y alma de café.</h2>
+            <p>
+              911 Detailing nació de la pasión por los autos y por hacer bien las cosas. Somos un estudio dedicado a la corrección de pintura, protección cerámica y detailing integral, donde cada vehículo se trabaja con la misma dedicación con la que se prepara un buen café: con tiempo, técnica y atención al detalle.
+            </p>
+            <p>
+              Trabajamos con reserva previa, en un espacio propio equipado para tratar la pintura y los interiores con el cuidado que merecen. No hacemos lavados exprés: hacemos detailing de verdad, con procesos, productos y criterios de taller profesional.
+            </p>
+            <p>
+              Nos encontrás en Puerto Varas, Región de Los Lagos, Chile — a metros del lago, en un entorno que también invita a tomarse un café mientras tu auto queda listo.
+            </p>
+          </div>
+
+          <div class="about-modal-photo">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/v1784788024/IMG_9100_izbmp8.jpg" alt="Detailer lavando una Mercedes-Benz Clase G en 911 Detailing" loading="lazy">
+            <div class="about-modal-photo-caption">Trabajo manual, foco en el detalle: cada auto pasa por nuestro proceso completo.</div>
+          </div>
+        </div>
+
+        <div class="about-modal-blocks">
+          <div class="about-modal-block">
+            <h4>Quiénes somos</h4>
+            <p>Un equipo especializado en detailing automotriz, formado en corrección de pintura y protección, con estándar de taller premium.</p>
+          </div>
+          <div class="about-modal-block">
+            <h4>Dónde estamos</h4>
+            <p>Parcela - Av. Gramado, Beyer - Parcelas 7, Puerto Varas, Región de Los Lagos, Chile.</p>
+          </div>
+          <div class="about-modal-block">
+            <h4>Nuestro objetivo</h4>
+            <p>Que cada auto salga como el primer día, con un servicio transparente, con reserva y sin apuro — y un espacio donde esperar sea parte de la experiencia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="services-modal" id="servicesModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="servicesModalTitle">
     <div class="services-modal-backdrop" data-close-services></div>
@@ -3321,85 +3723,92 @@ Fecha preferida:
 </script>
   <script>
     (function(){
-      var v = document.getElementById('heroVideo');
-      if (!v) return;
+      var videos = ['heroVideo', 'conceptVideo']
+        .map(function(id){ return document.getElementById(id); })
+        .filter(Boolean);
+      if (!videos.length) return;
 
-      // Aseguramos los atributos clave por si el navegador los ignora en el markup.
-      v.muted = true;
-      v.defaultMuted = true;
-      v.playsInline = true;
-      v.setAttribute('muted', '');
-      v.setAttribute('playsinline', '');
-      v.setAttribute('webkit-playsinline', '');
+      videos.forEach(function(v){
+        // Aseguramos los atributos clave por si el navegador los ignora en el markup.
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.setAttribute('webkit-playsinline', '');
 
-      var attempts = 0;
-      var maxAttempts = 8;
+        var attempts = 0;
+        var maxAttempts = 8;
 
-      function tryPlay(){
-        if (!v.paused && !v.ended) return;
-        var p = v.play();
-        if (p && p.catch) {
-          p.catch(function(){
-            // Reintenta con backoff corto: algunos navegadores bloquean el primer intento
-            // hasta que el video termina de decodificar el primer frame.
-            if (attempts < maxAttempts) {
-              attempts++;
-              setTimeout(tryPlay, 250 * attempts);
-            }
+        function tryPlay(){
+          if (!v.paused && !v.ended) return;
+          var p = v.play();
+          if (p && p.catch) {
+            p.catch(function(){
+              // Reintenta con backoff corto: algunos navegadores bloquean el primer intento
+              // hasta que el video termina de decodificar el primer frame.
+              if (attempts < maxAttempts) {
+                attempts++;
+                setTimeout(tryPlay, 250 * attempts);
+              }
+            });
+          }
+        }
+
+        // Disparadores de carga del propio video.
+        ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach(function(evt){
+          v.addEventListener(evt, tryPlay);
+        });
+
+        // Disparadores del ciclo de vida de la página.
+        tryPlay();
+        document.addEventListener('DOMContentLoaded', tryPlay);
+        window.addEventListener('load', tryPlay);
+        window.addEventListener('pageshow', tryPlay);
+
+        // Si el navegador pausa el video al cambiar de pestaña, lo retomamos al volver.
+        document.addEventListener('visibilitychange', function(){
+          if (!document.hidden) tryPlay();
+        });
+        v.addEventListener('pause', function(){
+          if (!document.hidden) tryPlay();
+        });
+
+        // El video queda visible: si algún navegador lo pausa por estar
+        // fuera de foco, lo reactivamos apenas vuelve a la vista.
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){
+              if (entry.isIntersecting) tryPlay();
+            });
+          }, { threshold: 0.1 });
+          io.observe(v);
+        }
+
+        // Última red de seguridad: el primer toque/click/scroll del usuario
+        // en cualquier parte de la página fuerza el arranque si seguía frenado.
+        var unlockEvents = ['touchstart', 'click', 'scroll', 'keydown'];
+        function unlock(){
+          tryPlay();
+          unlockEvents.forEach(function(evt){
+            document.removeEventListener(evt, unlock);
           });
         }
-      }
-
-      // Disparadores de carga del propio video.
-      ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach(function(evt){
-        v.addEventListener(evt, tryPlay);
-      });
-
-      // Disparadores del ciclo de vida de la página.
-      tryPlay();
-      document.addEventListener('DOMContentLoaded', tryPlay);
-      window.addEventListener('load', tryPlay);
-      window.addEventListener('pageshow', tryPlay);
-
-      // Si el navegador pausa el video al cambiar de pestaña, lo retomamos al volver.
-      document.addEventListener('visibilitychange', function(){
-        if (!document.hidden) tryPlay();
-      });
-      v.addEventListener('pause', function(){
-        if (!document.hidden) tryPlay();
-      });
-
-      // El video queda visible dentro del hero: si algún navegador lo pausa por estar
-      // fuera de foco, lo reactivamos apenas vuelve a la vista.
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function(entries){
-          entries.forEach(function(entry){
-            if (entry.isIntersecting) tryPlay();
-          });
-        }, { threshold: 0.1 });
-        io.observe(v);
-      }
-
-      // Última red de seguridad: el primer toque/click/scroll del usuario
-      // en cualquier parte de la página fuerza el arranque si seguía frenado.
-      var unlockEvents = ['touchstart', 'click', 'scroll', 'keydown'];
-      function unlock(){
-        tryPlay();
         unlockEvents.forEach(function(evt){
-          document.removeEventListener(evt, unlock);
+          document.addEventListener(evt, unlock, { passive: true });
         });
-      }
-      unlockEvents.forEach(function(evt){
-        document.addEventListener(evt, unlock, { passive: true });
       });
     })();
   </script>
 
+
   <!-- ===== AI CHAT WIDGET ===== -->
   <button class="ai-chat-fab" id="aiChatFab" aria-label="Abrir chat con asistente virtual" type="button">
-    <span class="ai-chat-fab-ring" aria-hidden="true"></span>
+    <span class="ai-chat-fab-avatar">
+      <span class="ai-chat-fab-ring" aria-hidden="true"></span>
+      <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" alt="">
+    </span>
     <span class="ai-chat-fab-dot" aria-hidden="true"></span>
-    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" alt="">
   </button>
 
   <div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="Chat con asistente virtual de 911 Detailing" aria-hidden="true">
