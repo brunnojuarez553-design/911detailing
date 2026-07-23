@@ -452,15 +452,12 @@
       display: grid;
       grid-template-columns: 1.1fr .9fr;
       gap: 18px;
+      position: relative;
     }
 
     .media-card {
       min-height: 530px;
-      border-radius: var(--radius);
-      overflow: hidden;
       position: relative;
-      box-shadow: var(--shadow);
-      background: #222;
     }
 
     .media-card.small {
@@ -468,8 +465,18 @@
       margin-top: 90px;
     }
 
-    .media-card img,
-    .media-card video {
+    .media-card-frame {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #222;
+    }
+
+    .media-card-frame img,
+    .media-card-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -477,8 +484,8 @@
       transition: transform .6s ease;
     }
 
-    .media-card:hover img,
-    .media-card:hover video { transform: scale(1.035); }
+    .media-card:hover .media-card-frame img,
+    .media-card:hover .media-card-frame video { transform: scale(1.035); }
 
     .media-label {
       position: absolute;
@@ -899,31 +906,190 @@
       position: fixed;
       inset: 0;
       z-index: 1001;
-      display: grid;
-      place-items: center;
-      background: rgba(7,7,7,.97);
+      background: var(--bg);
       opacity: 0;
       visibility: hidden;
-      transition: .3s ease;
+      transition: opacity .45s ease, visibility .45s ease;
     }
 
     .mobile-menu.open { opacity: 1; visibility: visible; }
-    .mobile-menu nav { display: grid; text-align: center; gap: 14px; }
-    .mobile-menu nav a {
-      font-family: "Manrope", sans-serif;
-      font-size: clamp(1.15rem, 5vw, 1.7rem);
-      font-weight: 700;
+
+    .mobile-menu-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: url('https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788027/IMG_9094_bmpihy.jpg') center/cover;
+      opacity: 0;
+      filter: grayscale(.35) contrast(1.05);
+      transition: opacity .8s ease .1s;
     }
+    .mobile-menu.open .mobile-menu-bg { opacity: .16; }
+    .mobile-menu-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(217,197,165,.14), transparent 55%),
+        linear-gradient(180deg, rgba(7,7,7,.82) 0%, rgba(7,7,7,.97) 55%, #070707 100%);
+    }
+
+    .mobile-menu-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 22px clamp(20px, 7vw, 40px) 28px;
+      overflow-y: auto;
+    }
+
+    .mobile-menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 0 0 auto;
+    }
+
+    .mobile-menu-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: .92rem;
+      letter-spacing: .01em;
+    }
+    .mobile-menu-brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      flex: 0 0 auto;
+    }
+    .mobile-menu-brand-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .mobile-menu .close-menu {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+      font-size: 1.25rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .25s ease, border-color .25s ease, transform .35s ease;
+    }
+    .mobile-menu .close-menu:hover {
+      background: rgba(217,197,165,.1);
+      border-color: var(--cream-soft);
+      transform: rotate(90deg);
+    }
+
+    .mobile-nav {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+      padding: 18px 0;
+    }
+
+    .mobile-nav a {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 13px 2px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.35rem, 6.6vw, 2rem);
+      color: var(--text);
+      position: relative;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity .5s ease, transform .5s ease, color .2s ease;
+      transition-delay: 0ms;
+    }
+    .mobile-nav a:first-child { border-top: 1px solid rgba(255,255,255,.08); }
+    .mobile-menu.open .mobile-nav a {
+      opacity: 1;
+      transform: none;
+      transition-delay: calc(var(--i, 0) * 55ms + 120ms);
+    }
+    .mobile-nav a:hover,
+    .mobile-nav a:active { color: var(--cream); }
+
+    .mobile-nav-num {
+      font-family: "DM Sans", sans-serif;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--cream-soft);
+      min-width: 24px;
+      transition: color .2s ease;
+    }
+    .mobile-nav a:hover .mobile-nav-num { color: var(--cream); }
+
+    .mobile-nav-label { flex: 1; }
+
+    .mobile-nav-arrow {
+      font-size: 1.1rem;
+      color: var(--cream);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .mobile-nav a:hover .mobile-nav-arrow { opacity: 1; transform: none; }
+
+    .mobile-menu-bottom { flex: 0 0 auto; }
+
+    .mobile-menu-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--cream);
+      color: var(--cream);
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+      font-size: .98rem;
+      letter-spacing: .02em;
+      transition: background .25s ease, color .25s ease, opacity .5s ease, transform .5s ease;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .mobile-menu.open .mobile-menu-cta { opacity: 1; transform: none; transition-delay: 480ms; }
+    .mobile-menu-cta:hover { background: var(--cream); color: #0a0a0a; }
+
+    .mobile-menu-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-top: 20px;
+      text-align: center;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .mobile-menu-info a { color: inherit; transition: color .2s ease; }
+    .mobile-menu-info a:hover { color: var(--cream); }
 
     .mobile-social {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       justify-content: center;
-      margin-top: 8px;
+      margin-top: 20px;
     }
     .mobile-social a {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: 1px solid var(--line);
       display: grid;
@@ -932,7 +1098,7 @@
       background: rgba(217,197,165,.06);
       transition: background .2s ease, border-color .2s ease, transform .2s ease;
     }
-    .mobile-social a svg { width: 24px; height: 24px; fill: currentColor; }
+    .mobile-social a svg { width: 22px; height: 22px; fill: currentColor; }
     .mobile-social a:hover {
       background: var(--cream);
       color: #0a0a0a;
@@ -940,25 +1106,8 @@
       transform: translateY(-2px);
     }
 
-    .mobile-menu .close-menu {
-      position: absolute;
-      top: 22px;
-      right: 22px;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      color: white;
-      background: transparent;
-      font-size: 1.4rem;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background .2s ease, border-color .2s ease;
-    }
-    .mobile-menu .close-menu:hover {
-      background: rgba(255,255,255,.08);
-      border-color: var(--cream-soft);
+    @media (max-width: 380px) {
+      .mobile-nav a { font-size: 1.3rem; padding: 11px 2px; }
     }
 
     .reveal {
@@ -1009,26 +1158,33 @@
       .hero-meta div { border-bottom: 1px solid rgba(255,255,255,.13); padding-bottom: 15px; }
       .hero-actions .btn { width: 100%; }
       .section-head { gap: 20px; }
-      .intro-media { grid-template-columns: 1fr; gap: 0; padding: 6px 0 26px; }
-      .media-card, .media-card.small { min-height: 380px; margin-top: 0; }
+      .intro-media { grid-template-columns: 1fr; gap: 0; padding: 14px 0 56px; position: relative; }
+      .media-card, .media-card.small { min-height: 340px; margin-top: 0; }
       .media-card {
-        width: 92%;
-        transform: rotate(-3.5deg);
-        position: relative;
-        z-index: 2;
-        margin-left: 0;
-      }
-      .media-card.small {
-        width: 88%;
-        min-height: 330px;
-        margin-left: auto;
-        margin-top: -46px;
-        transform: rotate(3deg);
+        width: 84%;
+        margin: 0 auto 0 0;
         position: relative;
         z-index: 1;
       }
-      .media-card:hover img,
-      .media-card:hover video { transform: none; }
+      .media-card.small {
+        width: 54%;
+        min-height: 210px;
+        position: absolute;
+        top: -20px;
+        right: 2%;
+        margin: 0;
+        z-index: 3;
+      }
+      .media-card .media-card-frame { transform: rotate(-4deg); }
+      .media-card.small .media-card-frame {
+        transform: rotate(7deg);
+        border: 5px solid #0b0b0b;
+        box-shadow: 0 18px 40px rgba(0,0,0,.55);
+      }
+      .media-card:hover .media-card-frame img,
+      .media-card:hover .media-card-frame video,
+      .media-card.small:hover .media-card-frame img,
+      .media-card.small:hover .media-card-frame video { transform: none; }
       .service-card, .service-card.large { grid-column: span 12; min-height: 500px; }
       .process-grid { grid-template-columns: 1fr; }
       .process-step { border-right: 0; border-bottom: 1px solid var(--line); min-height: 210px; }
@@ -1727,6 +1883,64 @@
     }
     .ai-chat-fab.hidden-fab { transform: scale(0); opacity: 0; pointer-events: none; }
 
+    .ai-chat-tooltip {
+      position: fixed;
+      bottom: 96px;
+      right: 18px;
+      max-width: 232px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 32px 14px 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.5);
+      font-family: "DM Sans", sans-serif;
+      font-size: .86rem;
+      line-height: 1.4;
+      color: var(--text);
+      z-index: 9998;
+      opacity: 0;
+      transform: translateY(10px) scale(.96);
+      pointer-events: none;
+      transition: opacity .4s ease, transform .4s ease;
+    }
+    .ai-chat-tooltip.show { opacity: 1; transform: none; pointer-events: auto; }
+    .ai-chat-tooltip.hidden-fab { opacity: 0; transform: translateY(10px) scale(.96); pointer-events: none; }
+    .ai-chat-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      right: 26px;
+      width: 14px;
+      height: 14px;
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      transform: rotate(45deg);
+    }
+    .ai-chat-tooltip p { margin: 0; padding-right: 2px; }
+    .ai-chat-tooltip-close {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      transition: color .2s ease, background .2s ease;
+    }
+    .ai-chat-tooltip-close:hover { color: #fff; background: rgba(255,255,255,.08); }
+
+    @media (max-width: 480px) {
+      .ai-chat-tooltip { right: 14px; bottom: 90px; max-width: min(70vw, 232px); }
+    }
+
     .ai-chat-window {
       position: fixed;
       bottom: 96px;
@@ -2244,23 +2458,66 @@
   </header>
 
   <div class="mobile-menu" id="mobileMenu">
-    <button class="close-menu" id="closeMenu" aria-label="Cerrar menú">×</button>
-    <nav>
-      <a href="#" id="openAboutModal">Quiénes somos</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#experiencia">Café</a>
-      <a href="#cursos">Cursos</a>
-      <a href="#galeria">Galería</a>
-      <a href="#estudio">El estudio</a>
-      <a href="#contacto">Reservar hora</a>
-    </nav>
-    <div class="mobile-social">
-      <a href="https://www.facebook.com/share/1HPcMCoqeY/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook de 911 Detailing">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/911detailingoficial" target="_blank" rel="noopener" aria-label="Instagram de 911 Detailing">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2.72 0-3.06.01-4.12.06-1.06.05-1.79.22-2.43.47-.66.26-1.22.6-1.77 1.16-.56.55-.9 1.11-1.16 1.77-.25.64-.42 1.37-.47 2.43C2 8.94 2 9.28 2 12s.01 3.06.06 4.12c.05 1.06.22 1.79.47 2.43.26.66.6 1.22 1.16 1.77.55.56 1.11.9 1.77 1.16.64.25 1.37.42 2.43.47C8.94 22 9.28 22 12 22s3.06-.01 4.12-.06c1.06-.05 1.79-.22 2.43-.47.66-.26 1.22-.6 1.77-1.16.56-.55.9-1.11 1.16-1.77.25-.64.42-1.37.47-2.43.05-1.06.06-1.4.06-4.12s-.01-3.06-.06-4.12c-.05-1.06-.22-1.79-.47-2.43-.26-.66-.6-1.22-1.16-1.77-.55-.56-1.11-.9-1.77-1.16-.64-.25-1.37-.42-2.43-.47C15.06 2.01 14.72 2 12 2Zm0 1.8c2.67 0 2.99.01 4.04.06.98.04 1.51.21 1.86.34.47.18.8.4 1.15.75.35.35.57.68.75 1.15.13.35.3.88.34 1.86.05 1.05.06 1.37.06 4.04s-.01 2.99-.06 4.04c-.04.98-.21 1.51-.34 1.86-.18.47-.4.8-.75 1.15-.35.35-.68.57-1.15.75-.35.13-.88.3-1.86.34-1.05.05-1.37.06-4.04.06s-2.99-.01-4.04-.06c-.98-.04-1.51-.21-1.86-.34-.47-.18-.8-.4-1.15-.75-.35-.35-.57-.68-.75-1.15-.13-.35-.3-.88-.34-1.86C3.81 14.99 3.8 14.67 3.8 12s.01-2.99.06-4.04c.04-.98.21-1.51.34-1.86.18-.47.4-.8.75-1.15.35-.35.68-.57 1.15-.75.35-.13.88-.3 1.86-.34C9.01 3.81 9.33 3.8 12 3.8Zm0 3.05a5.15 5.15 0 1 0 0 10.3 5.15 5.15 0 0 0 0-10.3Zm0 8.5a3.35 3.35 0 1 1 0-6.7 3.35 3.35 0 0 1 0 6.7Zm5.34-8.7a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></svg>
-      </a>
+    <div class="mobile-menu-bg" aria-hidden="true"></div>
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-top">
+        <a href="#inicio" class="mobile-menu-brand">
+          <span class="mobile-menu-brand-mark"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" alt=""></span>
+          <span>911 Detailing</span>
+        </a>
+        <button class="close-menu" id="closeMenu" aria-label="Cerrar menú">×</button>
+      </div>
+
+      <nav class="mobile-nav">
+        <a href="#" id="openAboutModal" style="--i:0">
+          <span class="mobile-nav-num">01</span>
+          <span class="mobile-nav-label">Quiénes somos</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#servicios" style="--i:1">
+          <span class="mobile-nav-num">02</span>
+          <span class="mobile-nav-label">Servicios</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#experiencia" style="--i:2">
+          <span class="mobile-nav-num">03</span>
+          <span class="mobile-nav-label">Café</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#cursos" style="--i:3">
+          <span class="mobile-nav-num">04</span>
+          <span class="mobile-nav-label">Cursos</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#galeria" style="--i:4">
+          <span class="mobile-nav-num">05</span>
+          <span class="mobile-nav-label">Galería</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="#estudio" style="--i:5">
+          <span class="mobile-nav-num">06</span>
+          <span class="mobile-nav-label">El estudio</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+
+      <div class="mobile-menu-bottom">
+        <a class="mobile-menu-cta" href="#contacto">Reservar hora</a>
+
+        <div class="mobile-menu-info">
+          <a href="https://maps.app.goo.gl/sHvRkfAVku2w2YaS9?g_st=ic" target="_blank" rel="noopener">Puerto Varas, Chile</a>
+          <a href="https://wa.me/56941666648" target="_blank" rel="noopener">+56 9 4166 6648</a>
+        </div>
+
+        <div class="mobile-social">
+          <a href="https://www.facebook.com/share/1HPcMCoqeY/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook de 911 Detailing">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/911detailingoficial" target="_blank" rel="noopener" aria-label="Instagram de 911 Detailing">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2.72 0-3.06.01-4.12.06-1.06.05-1.79.22-2.43.47-.66.26-1.22.6-1.77 1.16-.56.55-.9 1.11-1.16 1.77-.25.64-.42 1.37-.47 2.43C2 8.94 2 9.28 2 12s.01 3.06.06 4.12c.05 1.06.22 1.79.47 2.43.26.66.6 1.22 1.16 1.77.55.56 1.11.9 1.77 1.16.64.25 1.37.42 2.43.47C8.94 22 9.28 22 12 22s3.06-.01 4.12-.06c1.06-.05 1.79-.22 2.43-.47.66-.26 1.22-.6 1.77-1.16.56-.55.9-1.11 1.16-1.77.25-.64.42-1.37.47-2.43.05-1.06.06-1.4.06-4.12s-.01-3.06-.06-4.12c-.05-1.06-.22-1.79-.47-2.43-.26-.66-.6-1.22-1.16-1.77-.55-.56-1.11-.9-1.77-1.16-.64-.25-1.37-.42-2.43-.47C15.06 2.01 14.72 2 12 2Zm0 1.8c2.67 0 2.99.01 4.04.06.98.04 1.51.21 1.86.34.47.18.8.4 1.15.75.35.35.57.68.75 1.15.13.35.3.88.34 1.86.05 1.05.06 1.37.06 4.04s-.01 2.99-.06 4.04c-.04.98-.21 1.51-.34 1.86-.18.47-.4.8-.75 1.15-.35.35-.68.57-1.15.75-.35.13-.88.3-1.86.34-1.05.05-1.37.06-4.04.06s-2.99-.01-4.04-.06c-.98-.04-1.51-.21-1.86-.34-.47-.18-.8-.4-1.15-.75-.35-.35-.57-.68-.75-1.15-.13-.35-.3-.88-.34-1.86C3.81 14.99 3.8 14.67 3.8 12s.01-2.99.06-4.04c.04-.98.21-1.51.34-1.86.18-.47.4-.8.75-1.15.35-.35.68-.57 1.15-.75.35-.13.88-.3 1.86-.34C9.01 3.81 9.33 3.8 12 3.8Zm0 3.05a5.15 5.15 0 1 0 0 10.3 5.15 5.15 0 0 0 0-10.3Zm0 8.5a3.35 3.35 0 1 1 0-6.7 3.35 3.35 0 0 1 0 6.7Zm5.34-8.7a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2325,14 +2582,18 @@
 
         <div class="intro-media">
           <figure class="media-card reveal">
-            <video id="conceptVideo" autoplay muted loop playsinline preload="auto">
-              <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/f_auto,q_auto/v1784796425/86D5EF77-4579-442C-AF49-44FC0AB0BEC9_tkve3y.mp4" type="video/mp4">
-            </video>
-            <figcaption class="media-label">Resultados que se aprecian en cada superficie.</figcaption>
+            <div class="media-card-frame">
+              <video id="conceptVideo" autoplay muted loop playsinline preload="auto">
+                <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/f_auto,q_auto/v1784796425/86D5EF77-4579-442C-AF49-44FC0AB0BEC9_tkve3y.mp4" type="video/mp4">
+              </video>
+              <figcaption class="media-label">Resultados que se aprecian en cada superficie.</figcaption>
+            </div>
           </figure>
           <figure class="media-card small reveal">
-            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784796381/IMG_9111_gvnmcg.jpg" alt="Proceso profesional de detailing automotriz" loading="lazy">
-            <figcaption class="media-label">Procesos técnicos, iluminación correcta y atención personalizada.</figcaption>
+            <div class="media-card-frame">
+              <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784796381/IMG_9111_gvnmcg.jpg" alt="Proceso profesional de detailing automotriz" loading="lazy">
+              <figcaption class="media-label">Procesos técnicos, iluminación correcta y atención personalizada.</figcaption>
+            </div>
           </figure>
         </div>
       </div>
@@ -2412,7 +2673,7 @@
       <div class="container">
         <div class="experience reveal">
           <div class="experience-image" role="img" aria-label="Café del estudio">
-            <video id="cafeVideo" class="experience-image-video" autoplay muted loop playsinline preload="none">
+            <video id="cafeVideo" class="experience-image-video" autoplay muted loop playsinline preload="auto">
               <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/f_auto,q_auto/v1784795843/627A9BFF-7C8E-42BE-965B-BE38275C49CA_vzven7.mp4" type="video/mp4">
             </video>
             <div class="cafe-video-window">
@@ -2764,21 +3025,8 @@
 
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-      // Video de café: se reproduce solo mientras la sección está a la vista.
-      const cafeVideo = document.getElementById('cafeVideo');
-      const cafeSection = document.getElementById('experiencia');
-      if (cafeVideo && cafeSection) {
-        const cafeObserver = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              cafeVideo.play().catch(() => {});
-            } else {
-              cafeVideo.pause();
-            }
-          });
-        }, { threshold: 0.35 });
-        cafeObserver.observe(cafeSection);
-      }
+      // Video de café: reproducción continua, gestionada por el script
+      // general de autoplay (ver más abajo, junto a heroVideo y conceptVideo).
       document.getElementById('year').textContent = new Date().getFullYear();
     } catch (err) {
       console.error('Error en script de navegación/menú:', err);
@@ -3723,7 +3971,7 @@ Fecha preferida:
 </script>
   <script>
     (function(){
-      var videos = ['heroVideo', 'conceptVideo']
+      var videos = ['heroVideo', 'conceptVideo', 'cafeVideo']
         .map(function(id){ return document.getElementById(id); })
         .filter(Boolean);
       if (!videos.length) return;
@@ -3803,6 +4051,11 @@ Fecha preferida:
 
 
   <!-- ===== AI CHAT WIDGET ===== -->
+  <div class="ai-chat-tooltip" id="aiChatTooltip" role="status">
+    <button class="ai-chat-tooltip-close" id="aiChatTooltipClose" aria-label="Cerrar aviso" type="button">×</button>
+    <p>¿Necesitás una mano? Estoy para ayudarte 👋</p>
+  </div>
+
   <button class="ai-chat-fab" id="aiChatFab" aria-label="Abrir chat con asistente virtual" type="button">
     <span class="ai-chat-fab-avatar">
       <span class="ai-chat-fab-ring" aria-hidden="true"></span>
@@ -3933,6 +4186,7 @@ Fecha preferida:
       win.classList.add('open');
       win.setAttribute('aria-hidden', 'false');
       fab.classList.add('hidden-fab');
+      hideTooltip(true);
       if (!opened) {
         opened = true;
         const greeting = '¡Hola! 👋 Soy el asistente virtual de 911 Detailing. Estoy para ayudarte a agendar tu hora, ¿con quién tengo el gusto?';
@@ -3946,6 +4200,37 @@ Fecha preferida:
       win.classList.remove('open');
       win.setAttribute('aria-hidden', 'true');
       fab.classList.remove('hidden-fab');
+    }
+
+    // --- Globo de ayuda: aparece a los 45s si el chat sigue cerrado ---
+    const tooltip = document.getElementById('aiChatTooltip');
+    const tooltipClose = document.getElementById('aiChatTooltipClose');
+    let tooltipDismissed = false;
+
+    function hideTooltip(dismissed) {
+      if (dismissed) tooltipDismissed = true;
+      if (tooltip) tooltip.classList.remove('show');
+    }
+
+    if (tooltip) {
+      setTimeout(function () {
+        if (!opened && !tooltipDismissed && !win.classList.contains('open')) {
+          tooltip.classList.add('show');
+        }
+      }, 45000);
+
+      tooltip.addEventListener('click', function (e) {
+        if (e.target.closest('#aiChatTooltipClose')) return;
+        hideTooltip(true);
+        openChat();
+      });
+
+      if (tooltipClose) {
+        tooltipClose.addEventListener('click', function (e) {
+          e.stopPropagation();
+          hideTooltip(true);
+        });
+      }
     }
 
     fab.addEventListener('click', openChat);
