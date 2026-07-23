@@ -6,6 +6,9 @@
   <meta name="description" content="911 Detailing Puerto Varas. Detailing automotriz, corrección de pintura, protección cerámica, cursos y café en un espacio exclusivo." />
   <meta name="theme-color" content="#0a0a0a" />
   <title>911 Detailing | Estudio automotriz & café en Puerto Varas</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto,c_fill,w_64,h_64/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" sizes="32x32" />
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto,c_fill,w_192,h_192/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto,c_fill,w_180,h_180/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,11 +54,19 @@
       margin-inline: auto;
     }
 
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 0;
       text-transform: uppercase;
       letter-spacing: .17em;
       font-size: 12px;
@@ -74,7 +85,7 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      margin-bottom: 22px;
+      margin-bottom: 0;
       padding: 9px 16px 9px 10px;
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,.16);
@@ -513,18 +524,56 @@
     }
 
     .service-link {
+      position: relative;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       margin-top: 10px;
+      padding: 13px 22px;
       font-weight: 700;
-      font-size: .92rem;
-      color: white;
+      font-size: .88rem;
+      letter-spacing: .02em;
+      color: var(--cream);
+      background: linear-gradient(180deg, rgba(217,197,165,.1), rgba(217,197,165,.03));
+      border: 1px solid rgba(217,197,165,.4);
+      border-radius: 999px;
+      overflow: hidden;
+      isolation: isolate;
+      transition: color .35s ease, border-color .35s ease, transform .3s ease, box-shadow .35s ease;
     }
+
+    .service-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, var(--cream), var(--cream-soft) 55%, var(--coffee));
+      transform: translateX(-101%);
+      transition: transform .45s cubic-bezier(.65,0,.35,1);
+    }
+
+    .service-link:hover,
+    .service-link:focus-visible {
+      color: #14100a;
+      border-color: var(--cream);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(217,197,165,.22);
+    }
+
+    .service-link:hover::before,
+    .service-link:focus-visible::before { transform: translateX(0); }
 
     .service-link::after {
       content: "↗";
       color: var(--cream);
+      transition: color .35s ease, transform .35s ease;
+    }
+
+    .service-link:hover::after,
+    .service-link:focus-visible::after {
+      color: #14100a;
+      transform: translate(2px, -2px);
     }
 
     .experience {
@@ -700,7 +749,7 @@
       z-index: -2;
       background:
         linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.18)),
-        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=88") center/cover;
+        url("https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788023/IMG_9101_vqejaw.jpg") center/cover;
     }
 
     .cta-panel::after {
@@ -769,6 +818,31 @@
       font-family: "Manrope", sans-serif;
       font-size: clamp(1.15rem, 5vw, 1.7rem);
       font-weight: 700;
+    }
+
+    .mobile-social {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+    .mobile-social a {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--cream);
+      background: rgba(217,197,165,.06);
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .mobile-social a svg { width: 24px; height: 24px; fill: currentColor; }
+    .mobile-social a:hover {
+      background: var(--cream);
+      color: #0a0a0a;
+      border-color: var(--cream);
+      transform: translateY(-2px);
     }
 
     .mobile-menu .close-menu {
@@ -1936,6 +2010,14 @@
       <a href="#estudio">El estudio</a>
       <a href="#contacto">Reservar hora</a>
     </nav>
+    <div class="mobile-social">
+      <a href="https://www.facebook.com/share/1HPcMCoqeY/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Facebook de 911 Detailing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/911detailingoficial" target="_blank" rel="noopener" aria-label="Instagram de 911 Detailing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2.72 0-3.06.01-4.12.06-1.06.05-1.79.22-2.43.47-.66.26-1.22.6-1.77 1.16-.56.55-.9 1.11-1.16 1.77-.25.64-.42 1.37-.47 2.43C2 8.94 2 9.28 2 12s.01 3.06.06 4.12c.05 1.06.22 1.79.47 2.43.26.66.6 1.22 1.16 1.77.55.56 1.11.9 1.77 1.16.64.25 1.37.42 2.43.47C8.94 22 9.28 22 12 22s3.06-.01 4.12-.06c1.06-.05 1.79-.22 2.43-.47.66-.26 1.22-.6 1.77-1.16.56-.55.9-1.11 1.16-1.77.25-.64.42-1.37.47-2.43.05-1.06.06-1.4.06-4.12s-.01-3.06-.06-4.12c-.05-1.06-.22-1.79-.47-2.43-.26-.66-.6-1.22-1.16-1.77-.55-.56-1.11-.9-1.77-1.16-.64-.25-1.37-.42-2.43-.47C15.06 2.01 14.72 2 12 2Zm0 1.8c2.67 0 2.99.01 4.04.06.98.04 1.51.21 1.86.34.47.18.8.4 1.15.75.35.35.57.68.75 1.15.13.35.3.88.34 1.86.05 1.05.06 1.37.06 4.04s-.01 2.99-.06 4.04c-.04.98-.21 1.51-.34 1.86-.18.47-.4.8-.75 1.15-.35.35-.68.57-1.15.75-.35.13-.88.3-1.86.34-1.05.05-1.37.06-4.04.06s-2.99-.01-4.04-.06c-.98-.04-1.51-.21-1.86-.34-.47-.18-.8-.4-1.15-.75-.35-.35-.57-.68-.75-1.15-.13-.35-.3-.88-.34-1.86C3.81 14.99 3.8 14.67 3.8 12s.01-2.99.06-4.04c.04-.98.21-1.51.34-1.86.18-.47.4-.8.75-1.15.35-.35.68-.57 1.15-.75.35-.13.88-.3 1.86-.34C9.01 3.81 9.33 3.8 12 3.8Zm0 3.05a5.15 5.15 0 1 0 0 10.3 5.15 5.15 0 0 0 0-10.3Zm0 8.5a3.35 3.35 0 1 1 0-6.7 3.35 3.35 0 0 1 0 6.7Zm5.34-8.7a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></svg>
+      </a>
+    </div>
   </div>
 
   <main>
@@ -1944,6 +2026,7 @@
         <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/f_auto,q_auto/v1784788032/89A82FEA-6AC6-4E78-A02E-25E1CA727D79_ufglah.mp4" type="video/mp4">
       </video>
       <div class="container hero-content">
+        <div class="hero-top-row">
         <span class="eyebrow">Detailing automotriz & café · Puerto Varas</span>
 
         <a class="hero-rating" href="https://maps.app.goo.gl/sHvRkfAVku2w2YaS9?g_st=ic" target="_blank" rel="noopener" aria-label="4,9 de 5 estrellas en Google, 35 reseñas">
@@ -1963,6 +2046,7 @@
           <span class="hero-rating-score">4.9</span>
           <span class="hero-rating-count">(35 reseñas en Google)</span>
         </a>
+        </div>
 
         <h1>Tu vehículo merece <span>el tratamiento correcto.</span></h1>
         <p class="lead">
@@ -2357,7 +2441,9 @@
           <h4>Contacto</h4>
           <a href="https://wa.me/56941666648" target="_blank">WhatsApp</a>
           <a href="tel:+56941666648">+56 9 4166 6648</a>
-          <a href="https://www.instagram.com/_clean_clean_md/" target="_blank">Instagram</a>
+          <a href="https://www.instagram.com/911detailingoficial" target="_blank">Instagram</a>
+          <a href="https://www.facebook.com/share/1HPcMCoqeY/?mibextid=wwXIfr" target="_blank">Facebook</a>
+          <a href="mailto:911ecolavado@gmail.com">911ecolavado@gmail.com</a>
         </div>
 
         <div class="footer-col">
