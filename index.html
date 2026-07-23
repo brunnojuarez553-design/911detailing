@@ -236,6 +236,14 @@
       background: rgba(0,0,0,.25);
       color: white;
       cursor: pointer;
+      opacity: 1;
+      transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    body.menu-open .menu-toggle {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
     .hero {
@@ -494,7 +502,7 @@
       min-height: 650px;
       background:
         linear-gradient(0deg, rgba(0,0,0,.15), rgba(0,0,0,.05)),
-        url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=88") center/cover;
+        url("https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788027/IMG_9094_bmpihy.jpg") center/cover;
     }
 
     .experience-copy {
@@ -708,7 +716,7 @@
     .mobile-menu {
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 1001;
       display: grid;
       place-items: center;
       background: rgba(7,7,7,.97);
@@ -718,10 +726,10 @@
     }
 
     .mobile-menu.open { opacity: 1; visibility: visible; }
-    .mobile-menu nav { display: grid; text-align: center; gap: 16px; }
+    .mobile-menu nav { display: grid; text-align: center; gap: 14px; }
     .mobile-menu nav a {
       font-family: "Manrope", sans-serif;
-      font-size: clamp(1.7rem, 8vw, 3rem);
+      font-size: clamp(1.15rem, 5vw, 1.7rem);
       font-weight: 700;
     }
 
@@ -736,6 +744,14 @@
       color: white;
       background: transparent;
       font-size: 1.4rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .mobile-menu .close-menu:hover {
+      background: rgba(255,255,255,.08);
+      border-color: var(--cream-soft);
     }
 
     .reveal {
@@ -1432,20 +1448,22 @@
       z-index: 9999;
       cursor: pointer;
       border: 1px solid rgba(255,255,255,.14);
-      background: linear-gradient(150deg, var(--cream), var(--coffee));
+      background: var(--bg);
       box-shadow: 0 18px 40px rgba(0,0,0,.45);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      padding: 0;
       transition: transform .25s ease, box-shadow .25s ease;
     }
     .ai-chat-fab:hover { transform: scale(1.06); box-shadow: 0 22px 50px rgba(0,0,0,.55); }
     .ai-chat-fab img {
-      width: 72%;
-      height: 72%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       border-radius: 50%;
-      background: #0a0a0a;
+      display: block;
     }
     .ai-chat-fab-ring {
       position: absolute;
@@ -1650,15 +1668,201 @@
     .ai-chat-input-row button:hover { transform: scale(1.05); }
     .ai-chat-input-row button:disabled { opacity: .5; cursor: default; transform: none; }
 
-    @media (max-width: 480px) {
-      .ai-chat-window {
-        right: 12px;
-        left: 12px;
-        width: auto;
-        bottom: 88px;
-        height: 70vh;
+    /* ===== GALERÍA ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 190px;
+      grid-auto-flow: dense;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .gallery-card {
+      position: relative;
+      grid-column: span 2;
+      grid-row: span 1;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      transform: translateY(0);
+      transition: transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s ease, border-color .45s ease;
+    }
+    .gallery-card:nth-child(4n+1) { grid-row: span 2; }
+    .gallery-card:nth-child(7n+3) { grid-column: span 2; grid-row: span 2; }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.04);
+      filter: saturate(.96) brightness(.94);
+      transition: transform .8s cubic-bezier(.16,1,.3,1), filter .5s ease;
+    }
+    .gallery-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,0) 42%);
+      opacity: .7;
+      transition: opacity .4s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 50px rgba(0,0,0,.45);
+      border-color: rgba(217,197,165,.45);
+    }
+    .gallery-card:hover img {
+      transform: scale(1.12);
+      filter: saturate(1.05) brightness(1);
+    }
+    .gallery-card:hover::after { opacity: .35; }
+
+    .gallery-card-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Manrope", sans-serif;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .4s ease, transform .4s ease;
+    }
+    .gallery-card-tag::before {
+      content: "";
+      width: 16px;
+      height: 1px;
+      background: var(--cream);
+    }
+    .gallery-card:hover .gallery-card-tag { opacity: 1; transform: translateY(0); }
+
+    .gallery-expand {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10,10,10,.45);
+      border: 1px solid rgba(255,255,255,.22);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: scale(.85);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .gallery-card:hover .gallery-expand { opacity: 1; transform: scale(1); }
+    .gallery-expand svg { width: 15px; height: 15px; stroke: var(--text); }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 148px;
+        gap: 12px;
       }
-      .ai-chat-fab { right: 16px; bottom: 16px; }
+      .gallery-card,
+      .gallery-card:nth-child(4n+1),
+      .gallery-card:nth-child(7n+3) {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+      /* Patrón tipo mosaico: cards altas y una destacada a todo el ancho cada tanto */
+      .gallery-card:nth-child(6n+1) { grid-column: span 2; grid-row: span 2; }
+      .gallery-card:nth-child(3n+2) { grid-row: span 2; }
+
+      .gallery-card-tag,
+      .gallery-expand {
+        opacity: 1;
+        transform: none;
+      }
+      .gallery-card::after {
+        background: linear-gradient(0deg, rgba(0,0,0,.68) 0%, rgba(0,0,0,0) 55%);
+        opacity: .85;
+      }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-auto-rows: 128px;
+        gap: 10px;
+      }
+      .gallery-card-tag { font-size: .64rem; left: 12px; bottom: 10px; }
+      .gallery-expand { width: 28px; height: 28px; top: 8px; right: 8px; }
+      .gallery-expand svg { width: 13px; height: 13px; }
+    }
+
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6,6,6,.94);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .3s ease, visibility .3s ease;
+      padding: 24px;
+    }
+    .gallery-lightbox.open { opacity: 1; visibility: visible; }
+    .gallery-lightbox figure {
+      margin: 0;
+      max-width: min(1100px, 92vw);
+      max-height: 86vh;
+      position: relative;
+    }
+    .gallery-lightbox img {
+      max-width: 100%;
+      max-height: 86vh;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 40px 90px rgba(0,0,0,.6);
+      opacity: 0;
+      transform: scale(.97);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .gallery-lightbox.open img { opacity: 1; transform: scale(1); }
+    .gallery-lightbox-close,
+    .gallery-lightbox-nav {
+      position: fixed;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .gallery-lightbox-close:hover,
+    .gallery-lightbox-nav:hover { background: rgba(255,255,255,.14); border-color: var(--cream-soft); }
+    .gallery-lightbox-close { top: 22px; right: 22px; }
+    .gallery-lightbox-prev { left: 22px; top: 50%; transform: translateY(-50%); }
+    .gallery-lightbox-next { right: 22px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 640px) {
+      .gallery-lightbox-prev, .gallery-lightbox-next { width: 42px; height: 42px; }
+      .gallery-lightbox-close { width: 42px; height: 42px; top: 14px; right: 14px; }
+      .gallery-lightbox-prev { left: 10px; }
+      .gallery-lightbox-next { right: 10px; }
     }
 </style>
 </head>
@@ -1675,6 +1879,7 @@
         <a href="#servicios">Servicios</a>
         <a href="#experiencia">Café</a>
         <a href="#cursos">Cursos</a>
+        <a href="#galeria">Galería</a>
         <a href="#estudio">El estudio</a>
         <a href="#contacto" class="btn btn-primary">Reservar hora</a>
       </nav>
@@ -1689,6 +1894,7 @@
       <a href="#servicios">Servicios</a>
       <a href="#experiencia">Café</a>
       <a href="#cursos">Cursos</a>
+      <a href="#galeria">Galería</a>
       <a href="#estudio">El estudio</a>
       <a href="#contacto">Reservar hora</a>
     </nav>
@@ -1912,6 +2118,114 @@
         </div>
       </div>
     </section>
+
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Galería</span>
+            <h2>Algunos de los trabajos realizados.</h2>
+          </div>
+          <p>Un vistazo real al estudio y a los procesos que aplicamos en cada vehículo que pasa por acá.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <article class="gallery-card reveal" style="transition-delay:0ms" data-index="0">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788032/IMG_9102_egtkwq.jpg" alt="Trabajo de detailing realizado en el estudio 911 Detailing" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:60ms" data-index="1">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788027/IMG_9090_ttakkm.jpg" alt="Detalle de proceso de detailing automotriz" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:120ms" data-index="2">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788027/IMG_9092_jpntot.jpg" alt="Vehículo trabajado en 911 Detailing Puerto Varas" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:0ms" data-index="3">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788027/IMG_9096_nh8zqa.jpg" alt="Resultado de pulido y protección de pintura" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:60ms" data-index="4">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788026/IMG_9098_lkcctn.jpg" alt="Vehículo en proceso dentro del estudio" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:120ms" data-index="5">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788026/IMG_9093_nfgzwb.jpg" alt="Estudio de detailing y café 911 Detailing" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:180ms" data-index="6">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788025/IMG_9099_otd2ke.jpg" alt="Trabajo de detailing en curso" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:0ms" data-index="7">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788024/IMG_9106_wwkws8.jpg" alt="Detalle de acabado premium en vehículo" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:60ms" data-index="8">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788024/IMG_9103_ima3cj.jpg" alt="Vehículo trabajado, vista de detalle" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:120ms" data-index="9">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788024/IMG_9104_wq4ip4.jpg" alt="Vehículo con acabado de detailing" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:0ms" data-index="10">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788024/IMG_9100_izbmp8.jpg" alt="Espacio de trabajo del estudio 911 Detailing" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:60ms" data-index="11">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788023/IMG_9101_vqejaw.jpg" alt="Proceso de trabajo sobre vehículo" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:120ms" data-index="12">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788022/IMG_9105_fotztb.jpg" alt="Vehículo terminado en el estudio" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+
+          <article class="gallery-card reveal" style="transition-delay:180ms" data-index="13">
+            <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788022/IMG_9107_vb16wf.jpg" alt="Vista general del estudio 911 Detailing" loading="lazy">
+            <span class="gallery-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg></span>
+            <span class="gallery-card-tag">Ver más</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox de la galería -->
+    <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-hidden="true" aria-label="Imagen ampliada de la galería">
+      <button class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Cerrar imagen" type="button">×</button>
+      <button class="gallery-lightbox-nav gallery-lightbox-prev" id="galleryLightboxPrev" aria-label="Imagen anterior" type="button">‹</button>
+      <figure>
+        <img id="galleryLightboxImg" src="" alt="">
+      </figure>
+      <button class="gallery-lightbox-nav gallery-lightbox-next" id="galleryLightboxNext" aria-label="Imagen siguiente" type="button">›</button>
+    </div>
 
     <section class="section" id="estudio">
       <div class="container">
@@ -3031,6 +3345,75 @@ Fecha preferida:
       sending = true;
       sendBtn.disabled = true;
       sendToAI();
+    });
+  })();
+  </script>
+
+  <script>
+  (function () {
+    const cards = Array.from(document.querySelectorAll('#galleryGrid .gallery-card'));
+    if (!cards.length) return;
+
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxImg = document.getElementById('galleryLightboxImg');
+    const closeBtn = document.getElementById('galleryLightboxClose');
+    const prevBtn = document.getElementById('galleryLightboxPrev');
+    const nextBtn = document.getElementById('galleryLightboxNext');
+
+    const images = cards.map(card => ({
+      src: card.querySelector('img').src,
+      alt: card.querySelector('img').alt
+    }));
+
+    let current = 0;
+
+    function openLightbox(index) {
+      current = index;
+      updateImage();
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('menu-open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('menu-open');
+    }
+
+    function updateImage() {
+      const item = images[current];
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+    }
+
+    function showNext() {
+      current = (current + 1) % images.length;
+      updateImage();
+    }
+
+    function showPrev() {
+      current = (current - 1 + images.length) % images.length;
+      updateImage();
+    }
+
+    cards.forEach((card, index) => {
+      card.addEventListener('click', () => openLightbox(index));
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    nextBtn.addEventListener('click', showNext);
+    prevBtn.addEventListener('click', showPrev);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
     });
   })();
   </script>
