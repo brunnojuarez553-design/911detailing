@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="911 Detailing Puerto Varas. Detailing automotriz, corrección de pintura, protección cerámica, cursos y café en un espacio exclusivo." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>911 Detailing | Estudio automotriz & café en Puerto Varas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #111111;
+      --panel: #151515;
+      --panel-2: #1a1a1a;
+      --text: #f5f2ec;
+      --muted: #aaa7a1;
+      --line: rgba(255,255,255,.10);
+      --cream: #d9c5a5;
+      --cream-soft: #bca889;
+      --coffee: #8f6b48;
+      --shadow: 0 30px 80px rgba(0,0,0,.35);
+      --radius: 26px;
+      --radius-sm: 16px;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--cream);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 7.4rem);
+      line-height: .94;
+      letter-spacing: -.065em;
+      max-width: 1000px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: clamp(2.25rem, 4.6vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -.05em;
+      margin-bottom: 22px;
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .lead {
+      color: #d1cec8;
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      max-width: 690px;
+    }
+
+    .muted { color: var(--muted); }
+    .section { padding: 118px 0; }
+    .section-tight { padding: 80px 0; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 70px;
+      align-items: end;
+      margin-bottom: 55px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 0 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: .25s ease;
+      cursor: pointer;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #080808;
+    }
+
+    .btn-primary:hover {
+      background: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,.3);
+      color: var(--text);
+      background: rgba(10,10,10,.15);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cream);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: #111;
+      color: white;
+    }
+
+    .btn-dark:hover { background: #242424; }
+
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      transition: .3s ease;
+    }
+
+    .topbar.scrolled {
+      background: rgba(8,8,8,.84);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      font-size: 1.2rem;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.55);
+      font-size: .74rem;
+      letter-spacing: -.08em;
+      background: rgba(255,255,255,.05);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: .93rem;
+    }
+
+    .nav-links a:not(.btn) {
+      color: #dedbd5;
+      transition: .2s ease;
+    }
+
+    .nav-links a:not(.btn):hover { color: var(--cream); }
+
+    .menu-toggle {
+      width: 48px;
+      height: 48px;
+      display: none;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(0,0,0,.25);
+      color: white;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 160px 0 76px;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.93) 0%, rgba(0,0,0,.64) 42%, rgba(0,0,0,.24) 74%, rgba(0,0,0,.35) 100%),
+        linear-gradient(0deg, #0a0a0a 0%, transparent 25%),
+        url("https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=2200&q=88") center/cover;
+      transform: scale(1.02);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 34%;
+      z-index: -2;
+      background: linear-gradient(transparent, #0a0a0a);
+    }
+
+    .hero-content { max-width: 980px; }
+
+    .hero h1 span {
+      display: block;
+      color: var(--cream);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .hero-meta {
+      margin-top: 70px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 760px;
+      border-top: 1px solid rgba(255,255,255,.25);
+      padding-top: 24px;
+    }
+
+    .hero-meta div {
+      padding-right: 30px;
+      color: #c8c4bd;
+      font-size: .92rem;
+    }
+
+    .hero-meta strong {
+      display: block;
+      margin-bottom: 4px;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .intro-copy {
+      padding-top: 12px;
+      position: sticky;
+      top: 130px;
+    }
+
+    .intro-copy p { color: var(--muted); max-width: 490px; }
+
+    .intro-media {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+    }
+
+    .media-card {
+      min-height: 530px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+      background: #222;
+    }
+
+    .media-card.small {
+      min-height: 390px;
+      margin-top: 90px;
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .media-card:hover img { transform: scale(1.035); }
+
+    .media-label {
+      position: absolute;
+      inset: auto 18px 18px 18px;
+      padding: 14px 16px;
+      background: rgba(10,10,10,.66);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 14px;
+      font-size: .92rem;
+    }
+
+    .services-wrap {
+      background: #0d0d0d;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      grid-column: span 4;
+      min-height: 500px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      isolation: isolate;
+      transition: transform .3s ease, border-color .3s ease;
+    }
+
+    .service-card.large { grid-column: span 6; min-height: 560px; }
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(217,197,165,.45);
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.94), rgba(0,0,0,.05) 72%),
+        var(--image) center/cover;
+      transition: transform .7s ease;
+    }
+
+    .service-card:hover::before { transform: scale(1.035); }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(120deg, rgba(217,197,165,.07), transparent 38%);
+    }
+
+    .service-content { padding: 28px; width: 100%; }
+    .service-num {
+      font-size: .78rem;
+      color: var(--cream);
+      letter-spacing: .14em;
+      margin-bottom: 12px;
+    }
+
+    .service-content p {
+      color: #c7c4be;
+      font-size: .94rem;
+      max-width: 430px;
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: .92rem;
+      color: white;
+    }
+
+    .service-link::after {
+      content: "↗";
+      color: var(--cream);
+    }
+
+    .experience {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--cream);
+      color: #111;
+      border-radius: 34px;
+      overflow: hidden;
+    }
+
+    .experience-image {
+      min-height: 650px;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.15), rgba(0,0,0,.05)),
+        url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=88") center/cover;
+    }
+
+    .experience-copy {
+      padding: clamp(42px, 7vw, 88px);
+      align-self: center;
+    }
+
+    .experience-copy .eyebrow { color: #4e3a28; }
+    .experience-copy .eyebrow::before { background: #4e3a28; }
+    .experience-copy h2 { color: #111; }
+    .experience-copy p { color: #4d463e; max-width: 520px; }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 34px 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(0,0,0,.14);
+    }
+
+    .feature-list li::before {
+      content: "●";
+      color: #4e3a28;
+      font-size: .55rem;
+      margin-top: 7px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .course-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px;
+      min-height: 380px;
+      display: flex;
+      flex-direction: column;
+      transition: .3s ease;
+    }
+
+    .course-card:hover {
+      background: var(--panel-2);
+      transform: translateY(-4px);
+      border-color: rgba(217,197,165,.4);
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--cream);
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .course-card h3 {
+      margin: 65px 0 16px;
+      font-size: 1.65rem;
+    }
+
+    .course-card p { color: var(--muted); }
+
+    .course-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 30px;
+      color: #d5d1ca;
+      font-size: .92rem;
+    }
+
+    .course-card li { margin: 8px 0; }
+    .course-card li::before { content: "— "; color: var(--cream); }
+    .course-card .service-link { margin-top: auto; }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-step {
+      padding: 34px 24px 36px;
+      border-right: 1px solid var(--line);
+      min-height: 250px;
+    }
+
+    .process-step:last-child { border-right: 0; }
+    .process-step span { color: var(--cream); font-size: .82rem; }
+    .process-step h3 { margin-top: 48px; }
+    .process-step p { color: var(--muted); font-size: .91rem; }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .location-card {
+      min-height: 510px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--panel);
+    }
+
+    .location-copy {
+      padding: clamp(36px, 5vw, 70px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .location-copy address {
+      font-style: normal;
+      color: #d8d4cd;
+      margin: 15px 0 30px;
+    }
+
+    .location-map iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 510px;
+      border: 0;
+      filter: grayscale(1) contrast(1.05) invert(.9);
+    }
+
+    .cta-panel {
+      min-height: 560px;
+      padding: clamp(42px, 8vw, 100px);
+      border-radius: 36px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .cta-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.18)),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=88") center/cover;
+    }
+
+    .cta-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(0deg, rgba(0,0,0,.75), transparent);
+    }
+
+    .cta-panel h2 { max-width: 850px; }
+    .cta-panel p { max-width: 640px; color: #d4d0ca; }
+
+    footer {
+      padding: 70px 0 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      max-width: 390px;
+      margin-top: 18px;
+    }
+
+    .footer-col h4 { margin: 0 0 18px; }
+    .footer-col a {
+      display: block;
+      color: var(--muted);
+      margin: 10px 0;
+    }
+
+    .footer-col a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      color: #77736d;
+      font-size: .85rem;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: grid;
+      place-items: center;
+      background: rgba(7,7,7,.97);
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s ease;
+    }
+
+    .mobile-menu.open { opacity: 1; visibility: visible; }
+    .mobile-menu nav { display: grid; text-align: center; gap: 16px; }
+    .mobile-menu nav a {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(1.7rem, 8vw, 3rem);
+      font-weight: 700;
+    }
+
+    .mobile-menu .close-menu {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: white;
+      background: transparent;
+      font-size: 1.4rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: grid; }
+      .section-head,
+      .intro-grid,
+      .experience,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-copy { position: static; }
+      .service-card, .service-card.large { grid-column: span 6; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .process-step:nth-child(2n) { border-right: 0; }
+      .experience-image { min-height: 480px; }
+      .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+      .footer-grid .footer-col:last-child { grid-column: 2 / -1; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(calc(100% - 24px), var(--max)); }
+      .section { padding: 84px 0; }
+      .section-tight { padding: 60px 0; }
+      .nav { min-height: 74px; }
+      .brand span:last-child { display: none; }
+      .hero { min-height: 920px; padding: 130px 0 40px; }
+      .hero::before {
+        background:
+          linear-gradient(0deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.48) 68%, rgba(0,0,0,.25) 100%),
+          url("https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1200&q=85") 58% center/cover;
+      }
+
+      .hero h1 { font-size: clamp(3.2rem, 16vw, 5rem); }
+      .hero-meta { grid-template-columns: 1fr; gap: 18px; }
+      .hero-meta div { border-bottom: 1px solid rgba(255,255,255,.13); padding-bottom: 15px; }
+      .hero-actions .btn { width: 100%; }
+      .section-head { gap: 20px; }
+      .intro-media { grid-template-columns: 1fr; }
+      .media-card, .media-card.small { min-height: 420px; margin-top: 0; }
+      .service-card, .service-card.large { grid-column: span 12; min-height: 500px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step { border-right: 0; border-bottom: 1px solid var(--line); min-height: 210px; }
+      .process-step:last-child { border-bottom: 0; }
+      .experience-image { min-height: 390px; }
+      .location-card, .location-map iframe { min-height: 420px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid .footer-col:last-child { grid-column: auto; }
+      .footer-bottom { flex-direction: column; }
+      .cta-panel { min-height: 660px; padding: 30px; }
+    }
+  
+    /* Catálogo real de servicios */
+    .catalog-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: -18px 0 38px;
+    }
+    .catalog-nav a {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: #d7d3cc;
+      font-size: .88rem;
+      transition: .2s ease;
+    }
+    .catalog-nav a:hover { border-color: var(--cream); color: var(--cream); }
+    .catalog-group { scroll-margin-top: 115px; margin-top: 72px; }
+    .catalog-group:first-of-type { margin-top: 0; }
+    .catalog-group-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .catalog-group-head h3 { font-size: clamp(1.8rem, 3vw, 3rem); margin: 0; }
+    .catalog-group-head span {
+      color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: .75rem;
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .catalog-card {
+      grid-column: span 6;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+      overflow: hidden;
+      transition: transform .3s ease, border-color .3s ease;
+    }
+    .catalog-card:hover { transform: translateY(-4px); border-color: rgba(217,197,165,.38); }
+    .catalog-card.featured { grid-column: span 12; }
+    .catalog-card-top {
+      min-height: 245px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      isolation: isolate;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.93), rgba(0,0,0,.20)),
+        var(--image) center/cover;
+    }
+    .catalog-card-top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, rgba(217,197,165,.10), transparent 45%);
+    }
+    .catalog-kicker {
+      color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .73rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .catalog-card-top h4 {
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(1.55rem, 2.4vw, 2.35rem);
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      margin: 0 0 12px;
+    }
+    .catalog-card-top p { color: #d1cdc6; margin: 0; max-width: 720px; }
+    .catalog-body { padding: 26px 28px 28px; }
+    .catalog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+    .catalog-chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: #c8c4bd;
+      font-size: .78rem;
+    }
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 17px 0 20px;
+      font-size: .9rem;
+    }
+    .price-table th, .price-table td {
+      text-align: left;
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-table th { color: var(--muted); font-weight: 500; }
+    .price-table td:last-child { color: var(--cream); font-weight: 700; text-align: right; }
+    .catalog-details {
+      border-top: 1px solid var(--line);
+      margin-top: 6px;
+      padding-top: 16px;
+    }
+    .catalog-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #ece8e1;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .catalog-details summary::-webkit-details-marker { display:none; }
+    .catalog-details summary::after { content: "+"; color: var(--cream); }
+    .catalog-details[open] summary::after { content: "−"; }
+    .catalog-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      padding-top: 20px;
+    }
+    .catalog-detail-grid h5 {
+      margin: 0 0 10px;
+      color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .72rem;
+    }
+    .catalog-detail-grid ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+    .catalog-detail-grid li { margin: 6px 0; }
+    .catalog-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .catalog-note { color: var(--muted); font-size: .82rem; margin-top: 12px; }
+    @media (max-width: 800px) {
+      .catalog-card, .catalog-card.featured { grid-column: span 12; }
+      .catalog-detail-grid { grid-template-columns: 1fr; }
+      .catalog-group-head { align-items: start; flex-direction: column; gap: 5px; }
+    }
+
+  
+    .services-modal{position:fixed;inset:0;z-index:3000;opacity:0;visibility:hidden;transition:.28s ease}
+    .services-modal.open{opacity:1;visibility:visible}
+    .services-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(10px)}
+    .services-modal-panel{position:absolute;inset:22px;background:#0b0b0b;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);display:flex;flex-direction:column;transform:translateY(18px) scale(.985);transition:.28s ease}
+    .services-modal.open .services-modal-panel{transform:none}
+    .services-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:28px 34px 20px;border-bottom:1px solid var(--line);background:rgba(10,10,10,.96)}
+    .services-modal-header h2{font-size:clamp(2rem,4vw,4rem);margin-bottom:0}
+    .services-modal-header .eyebrow{margin-bottom:10px}
+    .services-modal-close{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#151515;color:#fff;font-size:1.7rem;cursor:pointer;flex:0 0 auto}
+    .services-modal-close:hover{border-color:var(--cream);color:var(--cream)}
+    .services-modal-content{overflow-y:auto;overscroll-behavior:contain;padding:34px 0 80px}
+    .modal-catalog-container{width:min(calc(100% - 40px),var(--max))}
+    .services-modal .catalog-nav{
+      position:static;
+      padding:0;
+      margin:0 0 34px;
+      background:transparent;
+      backdrop-filter:none;
+    }
+
+    .services-modal .catalog-nav a{
+      background:#121212;
+      border-color:rgba(255,255,255,.12);
+    }
+
+    .services-modal .catalog-nav a:hover{
+      background:#1a1a1a;
+      border-color:var(--cream);
+    }
+
+    .services-modal .catalog-group{
+      scroll-margin-top:24px;
+      margin-top:64px;
+    }
+
+    .services-modal .catalog-group:first-of-type{
+      margin-top:0;
+    }
+
+    .services-modal .catalog-group-head{
+      position:static;
+      background:transparent;
+      padding-top:0;
+    }
+
+    .services-modal-content{
+      scrollbar-width:thin;
+      scrollbar-color:rgba(217,197,165,.45) transparent;
+    }
+
+    .services-modal-content::-webkit-scrollbar{
+      width:9px;
+    }
+
+    .services-modal-content::-webkit-scrollbar-track{
+      background:transparent;
+    }
+
+    .services-modal-content::-webkit-scrollbar-thumb{
+      background:rgba(217,197,165,.35);
+      border-radius:999px;
+      border:2px solid transparent;
+      background-clip:padding-box;
+    }
+    @media(max-width:680px){
+      .services-modal-panel{inset:0;border-radius:0;border:0}
+      .services-modal-header{padding:20px 18px 15px}
+      .services-modal-close{width:46px;height:46px}
+      .services-modal-content{padding-top:20px}
+      .modal-catalog-container{width:min(calc(100% - 24px),var(--max))}
+    }
+
+
+    /* Los elementos del catálogo dentro del modal deben mostrarse siempre */
+    .services-modal .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+
+    @media(max-width:680px){
+      .services-modal .catalog-nav{
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+        margin-bottom:28px;
+      }
+
+      .services-modal .catalog-nav a{
+        text-align:center;
+        padding:10px 8px;
+        font-size:.78rem;
+      }
+
+      .services-modal .catalog-group{
+        margin-top:48px;
+      }
+
+      .services-modal .catalog-group-head{
+        margin-bottom:18px;
+      }
+
+      .services-modal .catalog-card-top{
+        min-height:210px;
+      }
+
+      .services-modal .catalog-body{
+        padding:22px 20px 24px;
+      }
+    }
+
+
+    /* Selector de variante y CTA inteligente */
+    .service-booking-box{
+      margin-top:22px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      background:rgba(255,255,255,.035);
+    }
+
+    .service-booking-label{
+      display:block;
+      margin-bottom:9px;
+      color:#f4f0e9;
+      font-size:.82rem;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .service-booking-select{
+      width:100%;
+      min-height:52px;
+      padding:0 44px 0 15px;
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:13px;
+      background:#111;
+      color:#fff;
+      font:inherit;
+      cursor:pointer;
+      appearance:none;
+      -webkit-appearance:none;
+      background-image:
+        linear-gradient(45deg,transparent 50%,#d9c5a5 50%),
+        linear-gradient(135deg,#d9c5a5 50%,transparent 50%);
+      background-position:
+        calc(100% - 19px) 22px,
+        calc(100% - 13px) 22px;
+      background-size:6px 6px,6px 6px;
+      background-repeat:no-repeat;
+    }
+
+    .service-booking-select:focus{
+      outline:none;
+      border-color:var(--cream);
+      box-shadow:0 0 0 3px rgba(217,197,165,.13);
+    }
+
+    .service-selected-price{
+      min-height:22px;
+      margin:10px 2px 0;
+      color:var(--cream);
+      font-size:.92rem;
+      font-weight:700;
+    }
+
+    .service-booking-box .catalog-actions{
+      margin-top:14px;
+    }
+
+    .service-booking-box .btn{
+      width:100%;
+      justify-content:center;
+    }
+
+    /* Optimización general mobile */
+    @media(max-width:768px){
+      html{scroll-behavior:smooth}
+      body{overflow-x:hidden}
+
+      .container{
+        width:min(calc(100% - 28px),var(--max));
+      }
+
+      .hero{
+        min-height:100svh;
+        padding-top:88px;
+      }
+
+      .hero-content{
+        padding:54px 0 42px;
+      }
+
+      .hero h1{
+        font-size:clamp(2.55rem,12vw,4.5rem);
+        line-height:.94;
+        letter-spacing:-.055em;
+      }
+
+      .hero-copy{
+        font-size:1rem;
+        max-width:34rem;
+      }
+
+      .hero-actions{
+        display:grid;
+        grid-template-columns:1fr;
+        gap:10px;
+        width:100%;
+      }
+
+      .hero-actions .btn{
+        width:100%;
+        min-height:52px;
+        justify-content:center;
+      }
+
+      .section{
+        padding:72px 0;
+      }
+
+      .section-head{
+        gap:15px;
+        margin-bottom:30px;
+      }
+
+      .section-head h2{
+        font-size:clamp(2rem,10vw,3rem);
+      }
+
+      .services-grid{
+        grid-template-columns:1fr;
+        gap:14px;
+      }
+
+      .service-card{
+        min-height:340px;
+      }
+
+      .service-content{
+        padding:24px 20px;
+      }
+
+      .services-modal-header{
+        position:relative;
+        z-index:5;
+        padding:16px 14px 14px;
+      }
+
+      .services-modal-header h2{
+        font-size:clamp(1.65rem,8vw,2.5rem);
+        line-height:1;
+      }
+
+      .services-modal-header .eyebrow{
+        font-size:.7rem;
+        margin-bottom:7px;
+      }
+
+      .services-modal-close{
+        width:42px;
+        height:42px;
+        font-size:1.35rem;
+      }
+
+      .services-modal-content{
+        padding:18px 0 60px;
+      }
+
+      .services-modal .section-head{
+        display:none;
+      }
+
+      .services-modal .catalog-nav{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        margin-bottom:34px;
+      }
+
+      .services-modal .catalog-nav a{
+        min-height:42px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        line-height:1.15;
+      }
+
+      .catalog-grid{
+        gap:16px;
+      }
+
+      .catalog-card,
+      .catalog-card.featured{
+        border-radius:20px;
+        overflow:hidden;
+      }
+
+      .services-modal .catalog-card-top{
+        min-height:190px;
+        padding:24px 20px 20px;
+      }
+
+      .catalog-card-top h4{
+        font-size:clamp(1.45rem,7vw,2rem);
+        line-height:1.05;
+      }
+
+      .catalog-card-top p{
+        font-size:.92rem;
+        line-height:1.5;
+      }
+
+      .services-modal .catalog-body{
+        padding:19px 16px 20px;
+      }
+
+      .catalog-meta{
+        gap:7px;
+      }
+
+      .catalog-chip{
+        font-size:.72rem;
+        padding:7px 9px;
+      }
+
+      .price-table{
+        display:none;
+      }
+
+      .catalog-details{
+        margin-top:16px;
+      }
+
+      .catalog-details summary{
+        min-height:48px;
+        display:flex;
+        align-items:center;
+      }
+
+      .catalog-detail-grid{
+        grid-template-columns:1fr;
+        gap:18px;
+      }
+
+      .service-booking-box{
+        margin-top:17px;
+        padding:14px;
+        border-radius:15px;
+      }
+
+      .service-booking-select{
+        min-height:50px;
+        font-size:16px;
+      }
+
+      .service-booking-box .btn{
+        min-height:52px;
+      }
+    }
+
+    @media(max-width:390px){
+      .container{
+        width:min(calc(100% - 20px),var(--max));
+      }
+
+      .services-modal .catalog-nav{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:2.55rem;
+      }
+
+      .services-modal-header{
+        padding-inline:10px;
+      }
+
+      .modal-catalog-container{
+        width:calc(100% - 16px);
+      }
+    }
+
+</style>
+</head>
+
+<body>
+  <header class="topbar" id="topbar">
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="Ir al inicio">
+        <span class="brand-mark">911</span>
+        <span>911 Detailing</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#experiencia">Café</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#estudio">El estudio</a>
+        <a href="#contacto" class="btn btn-primary">Reservar hora</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" id="closeMenu" aria-label="Cerrar menú">×</button>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#experiencia">Café</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#estudio">El estudio</a>
+      <a href="#contacto">Reservar hora</a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <span class="eyebrow">Detailing automotriz & café · Puerto Varas</span>
+        <h1>Tu vehículo merece <span>el tratamiento correcto.</span></h1>
+        <p class="lead">
+          Detailing profesional, corrección de pintura y protección cerámica en un estudio creado para cuidar cada detalle. Mientras trabajamos en tu vehículo, disfruta de nuestro café.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20quiero%20reservar%20una%20evaluaci%C3%B3n%20para%20mi%20veh%C3%ADculo." target="_blank" rel="noopener">Reservar evaluación</a>
+          <button class="btn btn-outline" id="openServicesModal" type="button">Ver Servicios</button>
+        </div>
+
+        <div class="hero-meta">
+          <div><strong>Atención especializada</strong>Procesos adaptados al estado real del vehículo.</div>
+          <div><strong>Estudio propio</strong>Espacio equipado para trabajar con precisión.</div>
+          <div><strong>Café abierto</strong>Para esperar o venir a disfrutarlo.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container intro-grid">
+        <div class="intro-copy reveal">
+          <span class="eyebrow">El concepto</span>
+          <h2>No es un lavadero. Es un estudio.</h2>
+          <p>
+            Cada vehículo es evaluado antes de comenzar. No aplicamos el mismo proceso a todos: elegimos productos, herramientas y técnicas según la pintura, los materiales interiores y el resultado que buscas.
+          </p>
+          <p>
+            El objetivo no es solamente entregar un auto limpio, sino recuperar su apariencia, proteger sus superficies y ayudarte a conservarlo correctamente.
+          </p>
+        </div>
+
+        <div class="intro-media">
+          <figure class="media-card reveal">
+            <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1200&q=86" alt="Proceso profesional de detailing automotriz" loading="lazy">
+            <figcaption class="media-label">Procesos técnicos, iluminación correcta y atención personalizada.</figcaption>
+          </figure>
+          <figure class="media-card small reveal">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=86" alt="Vehículo premium terminado" loading="lazy">
+            <figcaption class="media-label">Resultados que se aprecian en cada superficie.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    
+    
+    <section class="section services-wrap" id="servicios">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Servicios</span>
+            <h2>Todo lo que hacemos, resumido.</h2>
+          </div>
+          <p>Estas son nuestras principales áreas de trabajo. El catálogo completo con procesos, tiempos y valores se abre desde el botón “Ver Servicios”.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal" style="--image:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1100&q=85')">
+            <div class="service-content">
+              <div class="service-num">01 · LIMPIEZAS</div>
+              <h3>Niveles I, II y III</h3>
+              <p>Limpieza exterior, interior, descontaminación, motor y mantenimiento según el nivel elegido.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal" style="--image:url('https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1100&q=85')">
+            <div class="service-content">
+              <div class="service-num">02 · PULIDOS</div>
+              <h3>Corrección y restauración</h3>
+              <p>Pulido básico, avanzado, ópticos y tratamientos de vidrio para recuperar claridad y brillo.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal" style="--image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1100&q=85')">
+            <div class="service-content">
+              <div class="service-num">03 · PROTECCIONES</div>
+              <h3>Cerámicos, PPF y wrap</h3>
+              <p>Protecciones de distinta duración, Ceramic Pro, películas PPF y cambio de color.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal" style="--image:url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1100&q=85')">
+            <div class="service-content">
+              <div class="service-num">04 · INTERIOR</div>
+              <h3>Sanitización y detallado</h3>
+              <p>Higienización de asientos, techo, extracción profunda, desodorización y tratamiento de materiales.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal" style="--image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85')">
+            <div class="service-content">
+              <div class="service-num">05 · ESPECIALES</div>
+              <h3>Preventa y polarizados</h3>
+              <p>Preparación estética para venta, polarizado cerámico y láminas de seguridad.</p>
+            </div>
+          </article>
+
+          <article class="service-card reveal" style="--image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1100&q=85')">
+            <div class="service-content">
+              <div class="service-num">06 · MOTOS</div>
+              <h3>Detailing especializado</h3>
+              <p>Limpieza, pulido, protección cerámica, PPF y wrap para motocicletas.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="reveal" style="margin-top:34px;text-align:center">
+          <button class="btn btn-primary" id="openServicesModalInline" type="button">Ver catálogo completo</button>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section" id="experiencia">
+      <div class="container">
+        <div class="experience reveal">
+          <div class="experience-image" role="img" aria-label="Café del estudio"></div>
+          <div class="experience-copy">
+            <span class="eyebrow">Detailing & café</span>
+            <h2>Tu vehículo entra al estudio. Tú puedes quedarte por el café.</h2>
+            <p>
+              Creamos un lugar donde el cuidado automotriz y una buena pausa conviven. Puedes esperar cómodamente mientras realizamos el servicio o venir exclusivamente a tomar un café y disfrutar del ambiente.
+            </p>
+
+            <ul class="feature-list">
+              <li>Abierto para clientes y visitantes.</li>
+              <li>Un espacio cómodo para esperar, conversar o trabajar.</li>
+              <li>Ambiente pensado para quienes disfrutan del mundo automotriz.</li>
+            </ul>
+
+            <a class="btn btn-dark" href="https://maps.app.goo.gl/sHvRkfAVku2w2YaS9?g_st=ic" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cursos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Formación</span>
+            <h2>Aprende el proceso con estándares profesionales.</h2>
+          </div>
+          <p>
+            Capacitaciones prácticas para quienes quieren iniciarse, perfeccionar su técnica o profesionalizar su propio servicio de detailing.
+          </p>
+        </div>
+
+        <div class="courses-grid">
+          <article class="course-card reveal">
+            <div class="course-top"><span>Nivel inicial</span><span>Presencial</span></div>
+            <h3>Detailing interior y exterior</h3>
+            <p>Fundamentos para trabajar de manera segura, ordenada y eficiente sobre distintas superficies.</p>
+            <ul>
+              <li>Lavado seguro</li>
+              <li>Selección de productos</li>
+              <li>Limpieza interior técnica</li>
+              <li>Flujo de trabajo profesional</li>
+            </ul>
+            <a class="service-link" href="https://wa.me/56941666648?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20detailing." target="_blank">Solicitar información</a>
+          </article>
+
+          <article class="course-card reveal">
+            <div class="course-top"><span>Nivel intermedio</span><span>Presencial</span></div>
+            <h3>Pulido y corrección de pintura</h3>
+            <p>Inspección, selección de pad y compuesto, técnicas de máquina y lectura del resultado.</p>
+            <ul>
+              <li>Diagnóstico de pintura</li>
+              <li>Uso de pulidoras</li>
+              <li>Combinaciones de corte</li>
+              <li>Terminación y control</li>
+            </ul>
+            <a class="service-link" href="https://wa.me/56941666648?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20pulido." target="_blank">Solicitar información</a>
+          </article>
+
+          <article class="course-card reveal">
+            <div class="course-top"><span>Especialización</span><span>Presencial</span></div>
+            <h3>Aplicación de cerámicos</h3>
+            <p>Preparación, aplicación, curado, mantenimiento y explicación correcta al cliente.</p>
+            <ul>
+              <li>Preparación de superficie</li>
+              <li>Aplicación por panel</li>
+              <li>Control de high spots</li>
+              <li>Cuidados posteriores</li>
+            </ul>
+            <a class="service-link" href="https://wa.me/56941666648?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20cer%C3%A1micos." target="_blank">Solicitar información</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Cómo trabajamos</span>
+            <h2>Un proceso claro desde la evaluación hasta la entrega.</h2>
+          </div>
+          <p>La recomendación se basa en el estado real del vehículo. No agregamos procesos que no sean necesarios.</p>
+        </div>
+
+        <div class="process-grid reveal">
+          <div class="process-step"><span>01</span><h3>Cuéntanos</h3><p>Indica modelo, año, estado y servicio de interés.</p></div>
+          <div class="process-step"><span>02</span><h3>Evaluamos</h3><p>Revisamos el vehículo y definimos el tratamiento correcto.</p></div>
+          <div class="process-step"><span>03</span><h3>Reservamos</h3><p>Coordinamos el ingreso al estudio con fecha y horario.</p></div>
+          <div class="process-step"><span>04</span><h3>Trabajamos</h3><p>Ejecutamos cada etapa con productos y herramientas adecuadas.</p></div>
+          <div class="process-step"><span>05</span><h3>Entregamos</h3><p>Revisamos el resultado y explicamos el mantenimiento.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="estudio">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-card location-copy reveal">
+            <span class="eyebrow">Nuestro estudio</span>
+            <h2>Visítanos en Puerto Varas.</h2>
+            <p class="muted">
+              Todos los servicios se realizan con reserva previa en un espacio especialmente preparado para detailing, corrección de pintura y protección automotriz.
+            </p>
+            <address>
+              Parcela - Av. Gramado, Beyer - Parcelas 7<br>
+              Puerto Varas, Región de Los Lagos, Chile
+            </address>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://maps.app.goo.gl/sHvRkfAVku2w2YaS9?g_st=ic" target="_blank" rel="noopener">Abrir en Google Maps</a>
+              <a class="btn btn-outline" href="https://wa.me/56941666648?text=Hola%2C%20quiero%20consultar%20por%20una%20reserva." target="_blank">Escribir por WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="location-card location-map reveal">
+            <iframe
+              title="Ubicación de 911 Detailing en Puerto Varas"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=911%20detailing%2C%20Parcela%20-%20Av.%20Gramado%2C%20Beyer%20-%20Parcelas%207%2C%20Puerto%20Varas%2C%20Chile&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <div>
+            <span class="eyebrow">Agenda tu vehículo</span>
+            <h2>Cuéntanos qué vehículo tienes y qué resultado buscas.</h2>
+            <p>
+              Te recomendaremos el servicio adecuado según su estado, uso y nivel de protección que necesitas.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20quiero%20reservar%20una%20evaluaci%C3%B3n.%20Mi%20veh%C3%ADculo%20es%3A%20" target="_blank">Reservar por WhatsApp</a>
+              <a class="btn btn-outline" href="tel:+56941666648">Llamar ahora</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="brand">
+            <span class="brand-mark">911</span>
+            <span>911 Detailing</span>
+          </a>
+          <p>Estudio de detailing automotriz, formación y café en Puerto Varas.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explorar</h4>
+          <a href="#servicios">Servicios</a>
+          <a href="#experiencia">Café</a>
+          <a href="#cursos">Cursos</a>
+          <a href="#estudio">Ubicación</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <a href="https://wa.me/56941666648" target="_blank">WhatsApp</a>
+          <a href="tel:+56941666648">+56 9 4166 6648</a>
+          <a href="https://www.instagram.com/_clean_clean_md/" target="_blank">Instagram</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visítanos</h4>
+          <a href="https://maps.app.goo.gl/sHvRkfAVku2w2YaS9?g_st=ic" target="_blank">Puerto Varas, Chile</a>
+          <a href="#contacto">Reservar hora</a>
+          <a href="#experiencia">Venir por un café</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> 911 Detailing. Todos los derechos reservados.</span>
+        <span>Sitio diseñado para una experiencia automotriz diferente.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const topbar = document.getElementById('topbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+
+    window.addEventListener('scroll', () => {
+      topbar.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    const openMenu = () => {
+      mobileMenu.classList.add('open');
+      document.body.classList.add('menu-open');
+    };
+
+    const closeMobileMenu = () => {
+      mobileMenu.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    };
+
+    menuToggle.addEventListener('click', openMenu);
+    closeMenu.addEventListener('click', closeMobileMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const servicesModal = document.getElementById('servicesModal');
+      const serviceOpeners = [
+        document.getElementById('openServicesModal'),
+        document.getElementById('openServicesModalInline')
+      ].filter(Boolean);
+
+      if (!servicesModal || serviceOpeners.length === 0) return;
+
+      function openServicesModal() {
+        servicesModal.classList.add('open');
+        servicesModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('menu-open');
+      }
+
+      function closeServicesModal() {
+        servicesModal.classList.remove('open');
+        servicesModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('menu-open');
+      }
+
+      serviceOpeners.forEach(btn => btn.addEventListener('click', openServicesModal));
+
+      servicesModal.querySelectorAll('[data-close-services]').forEach(el => {
+        el.addEventListener('click', closeServicesModal);
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && servicesModal.classList.contains('open')) {
+          closeServicesModal();
+        }
+      });
+
+      servicesModal.querySelectorAll('.catalog-nav a').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          const target = servicesModal.querySelector(link.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    });
+
+  </script>
+
+  <div class="services-modal" id="servicesModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="servicesModalTitle">
+    <div class="services-modal-backdrop" data-close-services></div>
+    <div class="services-modal-panel">
+      <div class="services-modal-header">
+        <div>
+          <span class="eyebrow">Catálogo completo</span>
+          <h2 id="servicesModalTitle">Todos nuestros servicios.</h2>
+        </div>
+        <button class="services-modal-close" type="button" aria-label="Cerrar catálogo" data-close-services>×</button>
+      </div>
+      <div class="services-modal-content">
+        <div class="container modal-catalog-container">
+          
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Catálogo de servicios</span>
+            <h2>Todos los tratamientos reales de 911.</h2>
+          </div>
+          <p>Valores expresados en pesos chilenos. El precio final puede variar según tamaño, condición del vehículo y evaluación previa.</p>
+        </div>
+
+        <nav class="catalog-nav reveal" aria-label="Categorías del catálogo">
+          <a href="#limpiezas">Limpiezas</a><a href="#pulidos">Pulidos</a><a href="#protecciones">Protecciones</a>
+          <a href="#interior">Interior</a><a href="#preventa">Preventa</a><a href="#polarizados">Polarizados</a><a href="#motos">Motos</a>
+        </nav>
+
+        <div class="catalog-group" id="limpiezas">
+          <div class="catalog-group-head"><h3>Limpiezas</h3><span>Niveles I, II y III</span></div>
+          <div class="catalog-grid">
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Limpieza completa</div>
+          <h4>Limpieza básica · Nivel I</h4>
+          <p>Exterior, interior y protección rápida para mantenimiento general.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: 2 a 2:30 h</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Citycar / Sedán</th><td>$35.000</td></tr><tr><th>SUV / Pickup L</th><td>$40.000</td></tr><tr><th>Van / Pickup XL</th><td>$50.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Prelavado alcalino</li><li>Lavado exterior con espuma Snow Foam</li><li>Limpieza de plásticos externos</li><li>Limpieza exterior de ruedas</li><li>Vidrios externos</li><li>Guardabarros</li></ul></div><div><h5>Proceso</h5><ul><li>Aspirado y limpieza de tapizados, alfombras y asientos</li><li>Tablero, puertas y consola</li><li>Vidrios internos</li><li>Acondicionamiento de plásticos internos</li></ul></div><div><h5>Protección</h5><ul><li>Sellador rápido: 3 a 4 semanas</li><li>Acondicionamiento de plásticos con protección UV</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Limpieza%20b%C3%A1sica%20%C2%B7%20Nivel%20I." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Descontaminación incluida</div>
+          <h4>Limpieza intermedia · Nivel II</h4>
+          <p>Mayor nivel de detalle, clay bar y protección cerámica de 6 a 8 meses.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: 3 a 3:30 h</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Talla S</th><td>$50.000</td></tr><tr><th>Talla M</th><td>$55.000</td></tr><tr><th>Talla L</th><td>$60.000</td></tr><tr><th>Talla XL</th><td>$65.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Prelavado ácido o alcalino</li><li>Snow Foam</li><li>Plásticos, emblemas y parrillas</li><li>Ruedas, vidrios y guardabarros</li><li>Descontaminación de pintura con clay bar</li></ul></div><div><h5>Proceso</h5><ul><li>Aspirado de tapizados, alfombras y asientos</li><li>Tablero, puertas, consola y plásticos</li><li>Vidrios internos</li></ul></div><div><h5>Protección</h5><ul><li>Revitalizador de plásticos internos y externos</li><li>Cera cerámica: 6 a 8 meses</li><li>Sellador para neumáticos</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Limpieza%20intermedia%20%C2%B7%20Nivel%20II." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Tratamiento intensivo</div>
+          <h4>Limpieza premium · Nivel III</h4>
+          <p>El servicio de limpieza más completo, incluyendo bahía de motor y ruedas por dentro.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: 5 a 5:30 h</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Talla S</th><td>$80.000</td></tr><tr><th>Talla M</th><td>$90.000</td></tr><tr><th>Talla L</th><td>$95.000</td></tr><tr><th>Talla XL</th><td>$100.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Bahía del motor</li><li>Prelavado ácido o alcalino</li><li>Snow Foam</li><li>Canaletas, plásticos, emblemas y parrillas</li><li>Ruedas interior y exterior</li><li>Vidrios, guardabarros, neumáticos y escape</li></ul></div><div><h5>Proceso</h5><ul><li>Aspirado de tapizados, alfombras y asientos</li><li>Tablero, puertas, consola y volante</li><li>Plásticos, vidrios y pedales</li></ul></div><div><h5>Protección</h5><ul><li>Acondicionamiento de plásticos internos y externos</li><li>Protección cerámica: 6 a 8 meses</li><li>Sellador para neumáticos</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Limpieza%20premium%20%C2%B7%20Nivel%20III." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Servicio específico</div>
+          <h4>Limpieza de motor</h4>
+          <p>Desengrase controlado del compartimiento sin afectar componentes delicados.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: 1 h aprox.</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Talla S</th><td>$30.000</td></tr><tr><th>Talla M-L</th><td>$35.000</td></tr><tr><th>Talla XL</th><td>$40.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Eliminación segura de grasa, polvo y suciedad</li></ul></div><div><h5>Proceso</h5><ul><li>Desengrase y lavado controlado</li><li>Detallado de plásticos y mangueras</li><li>Protección de conexiones eléctricas</li></ul></div><div><h5>Protección</h5><ul><li>Revitalización de plásticos</li><li>Protección hidrorrepelente</li></ul></div></div>
+        </details>
+          <p class="catalog-note">Opcionales: abrillantado final de componentes o eliminación de productos raticidas, $15.000 c/u.</p>
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Limpieza%20de%20motor." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+          </div>
+        </div>
+
+        <div class="catalog-group" id="pulidos">
+          <div class="catalog-group-head"><h3>Pulidos y restauración</h3><span>Corrección técnica</span></div>
+          <div class="catalog-grid">
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Uno o dos pasos</div>
+          <h4>Pulido básico</h4>
+          <p>Corrección de defectos y recuperación de brillo con protección final.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: 8 a 10 h</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Talla S</th><td>$120.000</td></tr><tr><th>Talla M</th><td>$140.000</td></tr><tr><th>Talla L</th><td>$150.000</td></tr><tr><th>Talla XL</th><td>$170.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza intermedia Nivel II, sin su protección</li></ul></div><div><h5>Proceso</h5><ul><li>Descontaminación y aislamiento</li><li>Pulido profesional en 1 o 2 pasos</li><li>Hasta 70% de rayones profundos</li><li>Hasta 90% de rayones superficiales</li><li>Restauración de brillo y gloss</li></ul></div><div><h5>Protección</h5><ul><li>Revitalizador de plásticos internos y externos</li><li>Cera en pasta: 1 a 3 meses</li><li>Sellador para cubiertas</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Pulido%20b%C3%A1sico." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Dos o tres pasos</div>
+          <h4>Pulido avanzado</h4>
+          <p>Nivelación del barniz y corrección intensiva para recuperar profundidad y acabado.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: 14 a 16 h</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Talla S</th><td>$170.000</td></tr><tr><th>Talla M</th><td>$190.000</td></tr><tr><th>Talla L</th><td>$210.000</td></tr><tr><th>Talla XL</th><td>$230.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza intermedia Nivel II</li></ul></div><div><h5>Proceso</h5><ul><li>Descontaminación y aislamiento</li><li>Corrección y nivelación del barniz</li><li>2 o 3 pasos de pulido</li><li>Hasta 90% de rayones profundos</li><li>Hasta 95% de rayones superficiales</li></ul></div><div><h5>Protección</h5><ul><li>Cera cerámica: 1 año</li><li>Revitalizador de plásticos internos y externos</li><li>Sellador para cubiertas</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Pulido%20avanzado." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Restauración de focos</div>
+          <h4>Pulido de ópticos</h4>
+          <p>Lijado, corrección y sellado cerámico para recuperar transparencia y brillo.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: 1 h aprox.</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Servicio</th><td>$35.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza y descontaminación de focos</li></ul></div><div><h5>Proceso</h5><ul><li>Aislamiento de zonas sensibles</li><li>Corrección y nivelación de la óptica</li><li>Escala de lijas adecuada</li><li>Hasta 90% de rayones profundos y 99% superficiales</li></ul></div><div><h5>Protección</h5><ul><li>Sellador cerámico protector: 1 año</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Pulido%20de%20%C3%B3pticos." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Limpieza, pulido y sellado</div>
+          <h4>Tratamientos de vidrios</h4>
+          <p>Soluciones independientes para eliminar contaminación, corregir parabrisas y mejorar la repelencia al agua.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según tratamiento</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Limpieza 4 vidrios</th><td>$30.000</td></tr><tr><th>Limpieza 6 vidrios</th><td>$40.000</td></tr><tr><th>Limpieza 8 vidrios</th><td>$70.000</td></tr><tr><th>Pulido de parabrisas</th><td>Desde $60.000</td></tr><tr><th>Sellado parabrisas</th><td>$20.000</td></tr><tr><th>Sellado vidrios laterales</th><td>$5.000 c/u</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Eliminación de gotas secas y descontaminación</li></ul></div><div><h5>Proceso</h5><ul><li>Pulido: aislamiento, corrección y nivelación</li><li>Hasta 90% de rayas profundas y 99% superficiales</li></ul></div><div><h5>Protección</h5><ul><li>Impermeabilizante / sellado cerámico</li><li>Efecto hidrorrepelente: 6 a 8 meses</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Tratamientos%20de%20vidrios." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+          </div>
+        </div>
+
+        <div class="catalog-group" id="protecciones">
+          <div class="catalog-group-head"><h3>Protecciones</h3><span>Cerámicos, PPF y wrap</span></div>
+          <div class="catalog-grid">
+            
+      <article class="catalog-card featured reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Protección integral</div>
+          <h4>Cerámico multimarca · 1, 3 o 5 años</h4>
+          <p>Incluye limpieza premium, pulido avanzado, lavado de tapiz, motor y recubrimiento cerámico.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: 2 a 3 días</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>12 meses · Citycar/Sedán</th><td>$250.000</td></tr><tr><th>12 meses · SUV/Pickup</th><td>$300.000</td></tr><tr><th>12 meses · Van/XL</th><td>$350.000</td></tr><tr><th>36 meses</th><td>$300.000 a $400.000</td></tr><tr><th>60 meses</th><td>$350.000 a $450.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza premium Nivel III</li></ul></div><div><h5>Proceso</h5><ul><li>Pulido avanzado</li><li>Lavado de tapiz de asientos</li><li>Limpieza de motor</li></ul></div><div><h5>Protección</h5><ul><li>Recubrimiento cerámico de 1, 3 o 5 años</li><li>Revitalizador de plásticos</li><li>Sellador para neumáticos</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Cer%C3%A1mico%20multimarca%20%C2%B7%201%2C%203%20o%205%20a%C3%B1os." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Ceramic Pro Certified Installer</div>
+          <h4>Ceramic Pro · Sport</h4>
+          <p>Alto brillo, protección UV, hidrofobia y efecto de limpieza duradero.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Evaluación previa</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Según tamaño</th><td>$300.000 a $400.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza premium Nivel III</li></ul></div><div><h5>Proceso</h5><ul><li>Pulido avanzado</li><li>Lavado de tapiz</li><li>Limpieza de motor</li><li>1 capa de sellador en superficies exteriores</li></ul></div><div><h5>Protección</h5><ul><li>Sellador Sport a base de polisiloxano</li></ul></div></div>
+        </details>
+          <p class="catalog-note">Se recomienda mantenimiento cada 3 meses.</p>
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Ceramic%20Pro%20%C2%B7%20Sport." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Protección intermedia</div>
+          <h4>Ceramic Pro · Bronce</h4>
+          <p>Ceramic Top Coat orientado a brillo, suavidad, hidrofobia y facilidad de limpieza.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Evaluación previa</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Según tamaño</th><td>$440.000 a $540.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza premium Nivel III</li></ul></div><div><h5>Proceso</h5><ul><li>Pulido avanzado y preparación integral</li></ul></div><div><h5>Protección</h5><ul><li>Durabilidad estimada de 2 a 3 años con mantenimiento adecuado</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Ceramic%20Pro%20%C2%B7%20Bronce." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Protección avanzada</div>
+          <h4>Ceramic Pro · Plata</h4>
+          <p>Una capa Ceramic Pro 9H y una capa Top Coat para una barrera más resistente.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Evaluación previa</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Según tamaño</th><td>$540.000 a $640.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza premium Nivel III</li></ul></div><div><h5>Proceso</h5><ul><li>Pulido avanzado</li><li>Lavado de tapiz y limpieza de motor</li></ul></div><div><h5>Protección</h5><ul><li>Durabilidad aproximada de 5 años</li><li>Mantenimiento cada 6 meses</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Ceramic%20Pro%20%C2%B7%20Plata." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Máxima protección</div>
+          <h4>Ceramic Pro · Oro</h4>
+          <p>Cuatro capas de Ceramic Pro 9H, Top Coat y Sport para máxima resistencia y brillo.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Evaluación previa</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Según tamaño</th><td>$900.000 a $1.150.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza premium Nivel III</li></ul></div><div><h5>Proceso</h5><ul><li>Pulido avanzado y preparación integral</li></ul></div><div><h5>Protección</h5><ul><li>Protección de hasta 7 años</li><li>Mantenimiento recomendado cada 12 meses</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Ceramic%20Pro%20%C2%B7%20Oro." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Paint Protection Film</div>
+          <h4>Aplicación de PPF</h4>
+          <p>Película autorregenerativa para proteger pintura y superficies de impactos, químicos y arañazos.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según cobertura</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Zonas pequeñas</th><td>Desde $30.000</td></tr><tr><th>Metro cuadrado</th><td>$320.000</td></tr><tr><th>Bumper y luces</th><td>Desde $450.000</td></tr><tr><th>Full frontal</th><td>Desde $850.000</td></tr><tr><th>Full body</th><td>Desde $2.550.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza premium Nivel III</li></ul></div><div><h5>Proceso</h5><ul><li>Descontaminación de pintura</li><li>Pulido básico opcional</li></ul></div><div><h5>Protección</h5><ul><li>Película PPF con protección declarada de 10 años</li><li>Tecnología autorregenerativa, UV e hidrofobia</li></ul></div></div>
+        </details>
+          <p class="catalog-note">Aplicable también en pantallas, piano black, espejos, botones, ópticas y parabrisas.</p>
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Aplicaci%C3%B3n%20de%20PPF." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Cambio de color</div>
+          <h4>Wrap o ploteo vehicular</h4>
+          <p>Personalización completa con materiales de marcas especializadas.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según proyecto</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Zonas específicas</th><td>Desde $30.000</td></tr><tr><th>Cambio de color completo</th><td>Desde $900.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza intermedia Nivel III</li></ul></div><div><h5>Proceso</h5><ul><li>Descontaminación de pintura</li><li>Desarme de piezas</li><li>Aplicación de vinilo</li></ul></div><div><h5>Protección</h5><ul><li>Cobertura y personalización completa</li></ul></div></div>
+        </details>
+          <p class="catalog-note">Marcas indicadas en catálogo: All Tak, Vinyl Frog, Avery Dennison y Carlike.</p>
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Wrap%20o%20ploteo%20vehicular." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+          </div>
+        </div>
+
+        <div class="catalog-group" id="interior">
+          <div class="catalog-group-head"><h3>Interior y sanitización</h3><span>Limpieza profunda</span></div>
+          <div class="catalog-grid">
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Restauración interior</div>
+          <h4>Detallado integral interior</h4>
+          <p>Desarme, extracción, remoción de manchas, olores y tratamiento de superficies.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según condición</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Talla S</th><td>$130.000</td></tr><tr><th>Talla M</th><td>$150.000</td></tr><tr><th>Talla L</th><td>$170.000</td></tr><tr><th>Talla XL</th><td>$200.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Aspirado de tapizados, alfombras y asientos</li><li>Extracción con bactericida</li><li>Parasol, columnas, consola, tablero y puertas</li><li>Desarme de asientos para alfombra</li><li>Techo, burletes y vidrios</li><li>Eliminación de olores</li></ul></div><div><h5>Protección</h5><ul><li>Revitalizador de plásticos internos con UV por 3 meses</li><li>Acondicionamiento de cueros con protección UV</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Detallado%20integral%20interior." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Interior + exterior</div>
+          <h4>Detallado integral completo</h4>
+          <p>El proceso más profundo del catálogo, con desmontajes, extracción y trabajo integral.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según condición</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Talla S</th><td>$260.000</td></tr><tr><th>Talla M</th><td>$300.000</td></tr><tr><th>Talla L</th><td>$340.000</td></tr><tr><th>Talla XL</th><td>$400.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Exterior completo, motor, ruedas desmontadas y escape</li><li>Interior con desmontaje de alfombra y asientos si es necesario</li><li>Extracción con bactericida, techo, burletes y eliminación de olores</li></ul></div><div><h5>Proceso</h5><ul><li>Trabajo integral interior y exterior</li></ul></div><div><h5>Protección</h5><ul><li>Cera carnauba: 3 meses</li><li>Acondicionadores internos y externos</li><li>Sellador para cubiertas</li></ul></div></div>
+        </details>
+          <p class="catalog-note">Opcional: lavado de chasis y protección, $25.000 c/u.</p>
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Detallado%20integral%20completo." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Extracción con bactericida</div>
+          <h4>Higienización de asientos</h4>
+          <p>Lavado profundo de asientos textiles o tratamiento manual de cuero.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según material</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>2 corridas de asientos</th><td>$80.000</td></tr><tr><th>3 corridas de asientos</th><td>$100.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Aspirado y limpieza interior</li><li>Lavado con bactericida y extracción de líquidos</li><li>Secado de asientos</li><li>Limpieza manual de cuero cuando aplica</li></ul></div><div><h5>Protección</h5><ul><li>Acondicionador y protector UV en superficies internas y cuero</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Higienizaci%C3%B3n%20de%20asientos." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Cuidado de tapiz delicado</div>
+          <h4>Lavado detallado de techo</h4>
+          <p>Lavado manual con técnicas específicas para preservar la tela del cielo interior.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según condición</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Lavado de techo</th><td>Desde $30.000</td></tr><tr><th>Sellado textil opcional</th><td>Desde $30.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Lavado manual con productos premium</li><li>Secado interno</li><li>Desodorización</li></ul></div><div><h5>Protección</h5><ul><li>Sellado textil opcional con hidrofobia y protección UV</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Lavado%20detallado%20de%20techo." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+          </div>
+        </div>
+
+        <div class="catalog-group" id="preventa">
+          <div class="catalog-group-head"><h3>Preparación para venta</h3><span>Mejor presentación</span></div>
+          <div class="catalog-grid">
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Puesta a punto estética</div>
+          <h4>Preparación para venta</h4>
+          <p>Limpieza, motor, descontaminación y pulido abrillantador para presentar mejor el vehículo.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según tamaño</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Talla S</th><td>$120.000</td></tr><tr><th>Talla M</th><td>$130.000</td></tr><tr><th>Talla L</th><td>$140.000</td></tr><tr><th>Talla XL</th><td>$150.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza intermedia Nivel II</li><li>Limpieza de motor</li><li>Aplicación de cera con máquina</li></ul></div><div><h5>Proceso</h5><ul><li>Descontaminación de pintura</li><li>Pulido rotorbitral con compuesto 3 en 1</li><li>Pulido abrillantador</li></ul></div><div><h5>Protección</h5><ul><li>Sellador sintético: 3 meses</li><li>Revitalizador de plásticos internos y externos</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Preparaci%C3%B3n%20para%20venta." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+          </div>
+        </div>
+
+        <div class="catalog-group" id="polarizados">
+          <div class="catalog-group-head"><h3>Polarizados</h3><span>Confort y seguridad</span></div>
+          <div class="catalog-grid">
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Protección de alto impacto</div>
+          <h4>Lámina de seguridad polarizada</h4>
+          <p>Película orientada a privacidad, protección térmica y retención del vidrio.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según vehículo</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Servicio</th><td>Desde $120.000</td></tr><tr><th>Retiro de adhesivo</th><td>Desde $5.000 por vidrio</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Lavado express exterior</li></ul></div><div><h5>Proceso</h5><ul><li>Descontaminación de vidrios</li></ul></div><div><h5>Protección</h5><ul><li>99% de bloqueo UV</li><li>90% de protección IR</li><li>Resistencia a impactos y fragmentación</li><li>Entrega con certificados</li></ul></div></div>
+        </details>
+          <p class="catalog-note">Tonalidades indicadas: 70%, 28%, 20% y 5%, sujetas a disponibilidad.</p>
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20L%C3%A1mina%20de%20seguridad%20polarizada." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Control térmico</div>
+          <h4>Polarizado cerámico premium</h4>
+          <p>Película cerámica para reducir temperatura y filtrar radiación sin perder calidad visual.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Según vehículo</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Servicio</th><td>Desde $90.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Limpieza Nivel I</li></ul></div><div><h5>Proceso</h5><ul><li>Descontaminación de vidrios</li><li>Remoción de adhesivo</li></ul></div><div><h5>Protección</h5><ul><li>Hasta 80% de bloqueo infrarrojo</li><li>Más de 99% contra rayos UV</li><li>Garantía de por vida contra decoloración</li></ul></div></div>
+        </details>
+          <p class="catalog-note">Tonalidades indicadas: 70%, 35%, 20% y 5%, sujetas a disponibilidad.</p>
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Polarizado%20cer%C3%A1mico%20premium." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+          </div>
+        </div>
+
+        <div class="catalog-group" id="motos">
+          <div class="catalog-group-head"><h3>Motos</h3><span>Detailing especializado</span></div>
+          <div class="catalog-grid">
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Mantenimiento completo</div>
+          <h4>Limpieza de moto · Nivel I</h4>
+          <p>Lavado detallado de plásticos, ruedas, cadena, suspensión, motor y escape.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Consultar</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Servicio</th><td>$40.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Prelavado ácido o alcalino</li><li>Snow Foam</li><li>Plásticos, gomas, ruedas y cadena</li><li>Suspensión, carenado, motor y asiento</li><li>Escape detallado</li></ul></div><div><h5>Protección</h5><ul><li>Cera carnauba: 1 mes</li><li>Revitalizador de plásticos y neumáticos</li></ul></div></div>
+        </details>
+          
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Limpieza%20de%20moto%20%C2%B7%20Nivel%20I." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+            
+      <article class="catalog-card reveal">
+        <div class="catalog-card-top" style="--image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1400&q=85')">
+          <div class="catalog-kicker">Pulido y protección</div>
+          <h4>Limpieza de moto · Nivel II</h4>
+          <p>Nivel I completo, descontaminación, pulido abrillantador y protección cerámica.</p>
+        </div>
+        <div class="catalog-body">
+          <div class="catalog-meta"><span class="catalog-chip">Tiempo: Consultar</span><span class="catalog-chip">Valores según tamaño</span></div>
+          <table class="price-table"><tbody><tr><th>Servicio</th><td>$80.000</td></tr></tbody></table>
+          <details class="catalog-details">
+          <summary>Ver todo lo que incluye</summary>
+          <div class="catalog-detail-grid"><div><h5>Limpieza</h5><ul><li>Lavado Nivel I completo</li><li>Detailing profundo con productos premium</li></ul></div><div><h5>Proceso</h5><ul><li>Descontaminación de pintura</li><li>Pulido con máquina orbital o rotativa</li><li>Aplicación de cera con máquina</li></ul></div><div><h5>Protección</h5><ul><li>Cera cerámica: 6 meses</li><li>Revitalizador de plásticos y neumáticos</li></ul></div></div>
+        </details>
+          <p class="catalog-note">También se ofrecen servicios avanzados de PPF, wrap y protecciones cerámicas.</p>
+          <div class="catalog-actions">
+            <a class="btn btn-primary" href="https://wa.me/56941666648?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20o%20cotizar%20el%20servicio%3A%20Limpieza%20de%20moto%20%C2%B7%20Nivel%20II." target="_blank" rel="noopener">Agendar ahora</a>
+          </div>
+        </div>
+      </article>
+          </div>
+        </div>
+      
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const whatsappNumber = '56941666648';
+
+      document.querySelectorAll('#servicesModal .catalog-card').forEach((card, cardIndex) => {
+        const title = card.querySelector('.catalog-card-top h4')?.textContent.trim();
+        const table = card.querySelector('.price-table');
+        const actions = card.querySelector('.catalog-actions');
+        const currentLink = actions?.querySelector('a');
+
+        if (!title || !table || !actions || !currentLink) return;
+
+        const rows = [...table.querySelectorAll('tbody tr')].map((row, rowIndex) => {
+          const label = row.querySelector('th')?.textContent.trim() || `Opción ${rowIndex + 1}`;
+          const price = row.querySelector('td')?.textContent.trim() || 'A consultar';
+          return { label, price };
+        });
+
+        if (!rows.length) return;
+
+        const bookingBox = document.createElement('div');
+        bookingBox.className = 'service-booking-box';
+
+        const selectId = `service-option-${cardIndex}`;
+        const label = document.createElement('label');
+        label.className = 'service-booking-label';
+        label.htmlFor = selectId;
+        label.textContent = rows.length > 1 ? 'Selecciona tamaño, talla o servicio' : 'Opción seleccionada';
+
+        const select = document.createElement('select');
+        select.className = 'service-booking-select';
+        select.id = selectId;
+        select.setAttribute('aria-label', `Seleccionar opción para ${title}`);
+
+        rows.forEach((item, index) => {
+          const option = document.createElement('option');
+          option.value = index;
+          option.textContent = `${item.label} — ${item.price}`;
+          select.appendChild(option);
+        });
+
+        const selectedPrice = document.createElement('div');
+        selectedPrice.className = 'service-selected-price';
+
+        const newActions = document.createElement('div');
+        newActions.className = 'catalog-actions';
+
+        const bookingButton = document.createElement('button');
+        bookingButton.type = 'button';
+        bookingButton.className = 'btn btn-primary';
+        bookingButton.textContent = 'Agendar ahora';
+
+        function updateSelection() {
+          const selected = rows[Number(select.value)] || rows[0];
+          selectedPrice.textContent = `Valor seleccionado: ${selected.price}`;
+        }
+
+        bookingButton.addEventListener('click', () => {
+          const selected = rows[Number(select.value)] || rows[0];
+          const message =
+`Hola, quiero agendar el siguiente servicio:
+
+Servicio: ${title}
+Opción / tamaño: ${selected.label}
+Valor publicado: ${selected.price}
+
+Mi vehículo es:
+Marca y modelo:
+Año:
+Fecha preferida:
+
+¿Tienen disponibilidad?`;
+
+          const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        select.addEventListener('change', updateSelection);
+        updateSelection();
+
+        newActions.appendChild(bookingButton);
+        bookingBox.append(label, select, selectedPrice, newActions);
+        actions.replaceWith(bookingBox);
+      });
+    });
+</script>
+</body>
+</html>
