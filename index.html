@@ -203,6 +203,13 @@
       font-size: .74rem;
       letter-spacing: -.08em;
       background: rgba(255,255,255,.05);
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .nav-links {
@@ -241,6 +248,16 @@
       overflow: hidden;
     }
 
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      z-index: -4;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+    }
+
     .hero::before {
       content: "";
       position: absolute;
@@ -248,8 +265,7 @@
       z-index: -3;
       background:
         linear-gradient(90deg, rgba(0,0,0,.93) 0%, rgba(0,0,0,.64) 42%, rgba(0,0,0,.24) 74%, rgba(0,0,0,.35) 100%),
-        linear-gradient(0deg, #0a0a0a 0%, transparent 25%),
-        url("https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=2200&q=88") center/cover;
+        linear-gradient(0deg, #0a0a0a 0%, transparent 25%);
       transform: scale(1.02);
     }
 
@@ -296,6 +312,37 @@
       margin-bottom: 4px;
       color: white;
       font-size: 1rem;
+    }
+
+    .concept-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .concept-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,.90) 0%, rgba(10,10,10,.94) 100%),
+        url("https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788026/IMG_9093_nfgzwb.jpg") center/cover;
+    }
+
+    .bg-overlay-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+    .bg-overlay-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,.90) 0%, rgba(10,10,10,.94) 100%),
+        var(--bg-photo) center/cover;
     }
 
     .intro-grid {
@@ -731,8 +778,7 @@
       .hero { min-height: 920px; padding: 130px 0 40px; }
       .hero::before {
         background:
-          linear-gradient(0deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.48) 68%, rgba(0,0,0,.25) 100%),
-          url("https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1200&q=85") 58% center/cover;
+          linear-gradient(0deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.48) 68%, rgba(0,0,0,.25) 100%);
       }
 
       .hero h1 { font-size: clamp(3.2rem, 16vw, 5rem); }
@@ -852,6 +898,90 @@
       color: #c8c4bd;
       font-size: .78rem;
     }
+    .size-guide {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 24px 22px 22px;
+      margin-bottom: 32px;
+    }
+    .size-guide-head { margin-bottom: 18px; }
+    .size-guide-head h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.15rem;
+      margin: 2px 0 4px;
+    }
+    .size-guide-head p { color: var(--muted); font-size: .88rem; margin: 0; }
+    .size-guide-selected { display: inline-block; color: var(--cream); font-weight: 700; }
+    .size-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .size-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      padding: 0;
+      background: var(--panel-2) center/cover no-repeat;
+      isolation: isolate;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .size-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 32%, rgba(0,0,0,.55) 68%, rgba(0,0,0,.92) 100%);
+      z-index: 1;
+      transition: background .2s ease;
+    }
+    .size-card:hover { border-color: var(--cream-soft); }
+    .size-card:hover::before { background: linear-gradient(180deg, rgba(0,0,0,.05) 30%, rgba(0,0,0,.6) 68%, rgba(0,0,0,.94) 100%); }
+    .size-card.selected {
+      border-color: var(--cream);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(0,0,0,.4);
+    }
+    .size-card.selected::before { background: linear-gradient(180deg, rgba(217,197,165,.18) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.92) 100%); }
+    .size-card.selected .size-badge { background: var(--cream); }
+    .size-card-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      padding: 14px 10px 16px;
+      text-align: center;
+    }
+    .size-badge {
+      display: inline-block;
+      background: var(--coffee);
+      color: var(--bg);
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: .78rem;
+      letter-spacing: .04em;
+      border-radius: 999px;
+      padding: 5px 14px;
+      margin-bottom: 8px;
+      transition: background .2s ease;
+    }
+    .size-card-desc {
+      margin: 0;
+      color: #e8e5df;
+      font-size: .78rem;
+      line-height: 1.4;
+    }
+    @media (max-width: 700px) {
+      .size-guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .price-table {
       width: 100%;
       border-collapse: collapse;
@@ -911,10 +1041,13 @@
     .services-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(10px)}
     .services-modal-panel{position:absolute;inset:22px;background:#0b0b0b;border:1px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);display:flex;flex-direction:column;transform:translateY(18px) scale(.985);transition:.28s ease}
     .services-modal.open .services-modal-panel{transform:none}
-    .services-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:28px 34px 20px;border-bottom:1px solid var(--line);background:rgba(10,10,10,.96)}
+    .services-modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:28px 34px 20px;border-bottom:1px solid var(--line);background:rgba(10,10,10,.96);transition:padding .28s ease}
     .services-modal-header h2{font-size:clamp(2rem,4vw,4rem);margin-bottom:0}
     .services-modal-header .eyebrow{margin-bottom:10px}
-    .services-modal-close{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#151515;color:#fff;font-size:1.7rem;cursor:pointer;flex:0 0 auto}
+    .services-modal-header-text{overflow:hidden;transition:max-height .28s ease, opacity .22s ease, margin .28s ease;max-height:220px;opacity:1}
+    .services-modal-header.is-collapsed{padding-top:14px;padding-bottom:14px;border-bottom-color:transparent}
+    .services-modal-header.is-collapsed .services-modal-header-text{max-height:0;opacity:0;margin:0}
+    .services-modal-close{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#151515;color:#fff;font-size:1.7rem;cursor:pointer;flex:0 0 auto;position:relative;z-index:7;pointer-events:auto}
     .services-modal-close:hover{border-color:var(--cream);color:var(--cream)}
     .services-modal-content{overflow-y:auto;overscroll-behavior:contain;padding:34px 0 80px}
     .modal-catalog-container{width:min(calc(100% - 40px),var(--max))}
@@ -1288,6 +1421,245 @@
       }
     }
 
+    /* ===== AI CHAT WIDGET ===== */
+    .ai-chat-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      z-index: 9999;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(150deg, var(--cream), var(--coffee));
+      box-shadow: 0 18px 40px rgba(0,0,0,.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .ai-chat-fab:hover { transform: scale(1.06); box-shadow: 0 22px 50px rgba(0,0,0,.55); }
+    .ai-chat-fab img {
+      width: 72%;
+      height: 72%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #0a0a0a;
+    }
+    .ai-chat-fab-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--cream);
+      opacity: .5;
+      animation: aiFabPulse 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes aiFabPulse {
+      0% { transform: scale(.92); opacity: .55; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    .ai-chat-fab-dot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #5fd97a;
+      border: 2px solid #0a0a0a;
+    }
+    .ai-chat-fab.hidden-fab { transform: scale(0); opacity: 0; pointer-events: none; }
+
+    .ai-chat-window {
+      position: fixed;
+      bottom: 96px;
+      right: 22px;
+      width: 380px;
+      max-width: calc(100vw - 28px);
+      height: 66vh;
+      max-height: 600px;
+      min-height: 420px;
+      background: rgba(17,17,17,.86);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9998;
+      opacity: 0;
+      transform: translateY(18px) scale(.97);
+      pointer-events: none;
+      transition: opacity .28s ease, transform .28s ease;
+    }
+    .ai-chat-window.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+    .ai-chat-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.02);
+      flex-shrink: 0;
+    }
+    .ai-chat-header img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: #0a0a0a;
+    }
+    .ai-chat-header-info { line-height: 1.25; }
+    .ai-chat-header-info strong { display: block; font-size: .92rem; font-family:"Manrope",sans-serif; }
+    .ai-chat-header-info span {
+      font-size: .72rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ai-chat-header-info span::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5fd97a;
+      display: inline-block;
+    }
+    .ai-chat-close {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .ai-chat-close:hover { color: var(--text); }
+
+    .ai-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ai-msg {
+      max-width: 84%;
+      padding: 10px 13px;
+      border-radius: 15px;
+      font-size: .87rem;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+      color: var(--text);
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--cream), var(--cream-soft));
+      color: #1c1508;
+      border-bottom-right-radius: 4px;
+      font-weight: 500;
+    }
+    .ai-msg.typing { display: flex; align-items: center; gap: 4px; padding: 13px 15px; }
+    .ai-msg.typing span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--muted);
+      animation: aiTypingBounce 1.1s infinite ease-in-out;
+    }
+    .ai-msg.typing span:nth-child(2) { animation-delay: .15s; }
+    .ai-msg.typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes aiTypingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .ai-chat-wa-cta {
+      align-self: center;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      text-align: center;
+      padding: 16px 14px;
+      background: rgba(37,211,102,.08);
+      border: 1px solid rgba(37,211,102,.35);
+      border-radius: 16px;
+    }
+    .ai-chat-wa-cta p { margin: 0; font-size: .82rem; color: var(--muted); }
+    .ai-chat-wa-cta a {
+      background: #25D366;
+      color: #06210f;
+      font-weight: 700;
+      font-size: .88rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(37,211,102,.25);
+    }
+
+    .ai-chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--line);
+      flex-shrink: 0;
+      background: rgba(0,0,0,.15);
+    }
+    .ai-chat-input-row input {
+      flex: 1;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-size: .87rem;
+      outline: none;
+    }
+    .ai-chat-input-row input:focus { border-color: var(--cream-soft); }
+    .ai-chat-input-row button {
+      background: var(--cream);
+      border: none;
+      border-radius: 12px;
+      width: 44px;
+      flex-shrink: 0;
+      color: #1c1508;
+      cursor: pointer;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .15s ease;
+    }
+    .ai-chat-input-row button:hover { transform: scale(1.05); }
+    .ai-chat-input-row button:disabled { opacity: .5; cursor: default; transform: none; }
+
+    @media (max-width: 480px) {
+      .ai-chat-window {
+        right: 12px;
+        left: 12px;
+        width: auto;
+        bottom: 88px;
+        height: 70vh;
+      }
+      .ai-chat-fab { right: 16px; bottom: 16px; }
+    }
 </style>
 </head>
 
@@ -1295,7 +1667,7 @@
   <header class="topbar" id="topbar">
     <div class="container nav">
       <a href="#inicio" class="brand" aria-label="Ir al inicio">
-        <span class="brand-mark">911</span>
+        <span class="brand-mark"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" alt="911 Detailing"></span>
         <span>911 Detailing</span>
       </a>
 
@@ -1324,6 +1696,9 @@
 
   <main>
     <section class="hero" id="inicio">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" id="heroVideo">
+        <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/f_auto,q_auto/v1784788032/89A82FEA-6AC6-4E78-A02E-25E1CA727D79_ufglah.mp4" type="video/mp4">
+      </video>
       <div class="container hero-content">
         <span class="eyebrow">Detailing automotriz & café · Puerto Varas</span>
         <h1>Tu vehículo merece <span>el tratamiento correcto.</span></h1>
@@ -1344,7 +1719,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section concept-section">
       <div class="container intro-grid">
         <div class="intro-copy reveal">
           <span class="eyebrow">El concepto</span>
@@ -1372,7 +1747,7 @@
 
     
     
-    <section class="section services-wrap" id="servicios">
+    <section class="section services-wrap bg-overlay-section" id="servicios" style="--bg-photo:url('https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788022/IMG_9107_vb16wf.jpg')">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -1463,7 +1838,7 @@
       </div>
     </section>
 
-    <section class="section" id="cursos">
+    <section class="section bg-overlay-section" id="cursos" style="--bg-photo:url('https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788024/IMG_9100_izbmp8.jpg')">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -1518,7 +1893,7 @@
       </div>
     </section>
 
-    <section class="section-tight">
+    <section class="section-tight bg-overlay-section" style="--bg-photo:url('https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788023/IMG_9101_vqejaw.jpg')">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -1593,7 +1968,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="#inicio" class="brand">
-            <span class="brand-mark">911</span>
+            <span class="brand-mark"><img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" alt="911 Detailing"></span>
             <span>911 Detailing</span>
           </a>
           <p>Estudio de detailing automotriz, formación y café en Puerto Varas.</p>
@@ -1630,95 +2005,193 @@
   </footer>
 
   <script>
-    const topbar = document.getElementById('topbar');
-    const menuToggle = document.getElementById('menuToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const closeMenu = document.getElementById('closeMenu');
-    const mobileLinks = mobileMenu.querySelectorAll('a');
+    try {
+      const topbar = document.getElementById('topbar');
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const closeMenu = document.getElementById('closeMenu');
+      const mobileLinks = mobileMenu.querySelectorAll('a');
 
-    window.addEventListener('scroll', () => {
-      topbar.classList.toggle('scrolled', window.scrollY > 30);
-    });
-
-    const openMenu = () => {
-      mobileMenu.classList.add('open');
-      document.body.classList.add('menu-open');
-    };
-
-    const closeMobileMenu = () => {
-      mobileMenu.classList.remove('open');
-      document.body.classList.remove('menu-open');
-    };
-
-    menuToggle.addEventListener('click', openMenu);
-    closeMenu.addEventListener('click', closeMobileMenu);
-    mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+      window.addEventListener('scroll', () => {
+        topbar.classList.toggle('scrolled', window.scrollY > 30);
       });
-    }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const servicesModal = document.getElementById('servicesModal');
-      const serviceOpeners = [
-        document.getElementById('openServicesModal'),
-        document.getElementById('openServicesModalInline')
-      ].filter(Boolean);
-
-      if (!servicesModal || serviceOpeners.length === 0) return;
-
-      function openServicesModal() {
-        servicesModal.classList.add('open');
-        servicesModal.setAttribute('aria-hidden', 'false');
+      const openMenu = () => {
+        mobileMenu.classList.add('open');
         document.body.classList.add('menu-open');
-      }
+      };
 
-      function closeServicesModal() {
-        servicesModal.classList.remove('open');
-        servicesModal.setAttribute('aria-hidden', 'true');
+      const closeMobileMenu = () => {
+        mobileMenu.classList.remove('open');
         document.body.classList.remove('menu-open');
-      }
+      };
 
-      serviceOpeners.forEach(btn => btn.addEventListener('click', openServicesModal));
+      menuToggle.addEventListener('click', openMenu);
+      closeMenu.addEventListener('click', closeMobileMenu);
+      mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
 
-      servicesModal.querySelectorAll('[data-close-services]').forEach(el => {
-        el.addEventListener('click', closeServicesModal);
-      });
-
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && servicesModal.classList.contains('open')) {
-          closeServicesModal();
-        }
-      });
-
-      servicesModal.querySelectorAll('.catalog-nav a').forEach(link => {
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          const target = servicesModal.querySelector(link.getAttribute('href'));
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
         });
-      });
-    });
+      }, { threshold: 0.12 });
 
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      document.getElementById('year').textContent = new Date().getFullYear();
+    } catch (err) {
+      console.error('Error en script de navegación/menú:', err);
+    }
+  </script>
+
+  <script>
+    // Script independiente y aislado para el modal de servicios,
+    // así ningún error en otro script impide que la X funcione.
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const servicesModal = document.getElementById('servicesModal');
+        const serviceOpeners = [
+          document.getElementById('openServicesModal'),
+          document.getElementById('openServicesModalInline')
+        ].filter(Boolean);
+
+        if (servicesModal) {
+          function openServicesModal() {
+            servicesModal.classList.add('open');
+            servicesModal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('menu-open');
+          }
+
+          function closeServicesModal() {
+            servicesModal.classList.remove('open');
+            servicesModal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('menu-open');
+          }
+
+          serviceOpeners.forEach(btn => btn.addEventListener('click', openServicesModal));
+
+          servicesModal.querySelectorAll('[data-close-services]').forEach(el => {
+            el.addEventListener('click', closeServicesModal);
+          });
+
+          // Delegación de eventos como respaldo adicional.
+          servicesModal.addEventListener('click', event => {
+            if (event.target.closest('[data-close-services]')) {
+              closeServicesModal();
+            }
+          });
+
+          document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && servicesModal.classList.contains('open')) {
+              closeServicesModal();
+            }
+          });
+
+          servicesModal.querySelectorAll('.catalog-nav a').forEach(link => {
+            link.addEventListener('click', event => {
+              event.preventDefault();
+              const target = servicesModal.querySelector(link.getAttribute('href'));
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          });
+
+          // Ocultar la barra de título al scrollear hacia abajo dentro del
+          // modal, y mostrarla de nuevo al volver arriba. La X nunca se
+          // esconde porque no forma parte del bloque que colapsa.
+          const modalContent = servicesModal.querySelector('.services-modal-content');
+          const modalHeader = document.getElementById('servicesModalHeader');
+          if (modalContent && modalHeader) {
+            modalContent.addEventListener('scroll', () => {
+              modalHeader.classList.toggle('is-collapsed', modalContent.scrollTop > 24);
+            });
+          }
+
+          // --- Selector de talla global ---------------------------------
+          const sizeGuideGrid = document.getElementById('sizeGuideGrid');
+          const sizeGuideSelected = document.getElementById('sizeGuideSelected');
+          let selectedVehicleSize = null;
+
+          function normalizeText(str) {
+            return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          }
+
+          const sizePatterns = {
+            S: [/talla s\b/, /citycar/, /\bsedan\b/],
+            M: [/talla m\b/, /talla m-l/],
+            L: [/talla l\b/, /talla m-l/, /pickup l/, /suv \/ pickup l/, /\bsuv\s*\/\s*pickup\b/],
+            XL: [/talla xl/, /\bvan\b/, /pickup xl/]
+          };
+
+          function findMatchingOptionIndex(selectEl, size) {
+            const patterns = sizePatterns[size] || [];
+            const options = [...selectEl.options];
+            for (let i = 0; i < options.length; i++) {
+              const t = normalizeText(options[i].textContent);
+              if (patterns.some(p => p.test(t))) return i;
+            }
+            return -1;
+          }
+
+          function applySizeToSelect(selectEl) {
+            if (!selectedVehicleSize || !selectEl) return;
+            const idx = findMatchingOptionIndex(selectEl, selectedVehicleSize);
+            if (idx > -1 && selectEl.selectedIndex !== idx) {
+              selectEl.selectedIndex = idx;
+              selectEl.dispatchEvent(new Event('change'));
+            }
+          }
+
+          function applySizeToAllSelects() {
+            servicesModal.querySelectorAll('.service-booking-select').forEach(applySizeToSelect);
+          }
+
+          function selectVehicleSize(size) {
+            selectedVehicleSize = size;
+            if (sizeGuideGrid) {
+              sizeGuideGrid.querySelectorAll('.size-card').forEach(btn => {
+                const active = btn.dataset.size === size;
+                btn.classList.toggle('selected', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+              });
+            }
+            if (sizeGuideSelected) {
+              sizeGuideSelected.textContent = 'Talla seleccionada: ' + size;
+            }
+            applySizeToAllSelects();
+          }
+
+          if (sizeGuideGrid) {
+            sizeGuideGrid.querySelectorAll('.size-card').forEach(btn => {
+              btn.addEventListener('click', () => selectVehicleSize(btn.dataset.size));
+            });
+          }
+
+          // Se exponen para que el script que arma cada selector de
+          // servicio (más abajo en la página) pueda aplicar la talla ya
+          // elegida apenas crea cada <select>.
+          window.__applySizeToSelect = applySizeToSelect;
+          window.__getSelectedVehicleSize = () => selectedVehicleSize;
+
+          // Exponer cierre globalmente como último respaldo (usado por onclick inline).
+          window.__closeServicesModal = closeServicesModal;
+        }
+      } catch (err) {
+        console.error('Error en script del modal de servicios:', err);
+      }
+    });
   </script>
 
   <div class="services-modal" id="servicesModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="servicesModalTitle">
     <div class="services-modal-backdrop" data-close-services></div>
     <div class="services-modal-panel">
-      <div class="services-modal-header">
-        <div>
+      <div class="services-modal-header" id="servicesModalHeader">
+        <div class="services-modal-header-text">
           <span class="eyebrow">Catálogo completo</span>
           <h2 id="servicesModalTitle">Todos nuestros servicios.</h2>
         </div>
-        <button class="services-modal-close" type="button" aria-label="Cerrar catálogo" data-close-services>×</button>
+        <button class="services-modal-close" type="button" aria-label="Cerrar catálogo" data-close-services onclick="this.closest('.services-modal').classList.remove('open'); this.closest('.services-modal').setAttribute('aria-hidden','true'); document.body.classList.remove('menu-open');">×</button>
       </div>
       <div class="services-modal-content">
         <div class="container modal-catalog-container">
@@ -1729,6 +2202,40 @@
             <h2>Todos los tratamientos reales de 911.</h2>
           </div>
           <p>Valores expresados en pesos chilenos. El precio final puede variar según tamaño, condición del vehículo y evaluación previa.</p>
+        </div>
+
+        <div class="size-guide reveal">
+          <div class="size-guide-head">
+            <span class="eyebrow">Elegí tu talla</span>
+            <h3>Así clasificamos el tamaño de tu vehículo</h3>
+            <p>Tocá tu talla: los precios y el mensaje de WhatsApp se van a ajustar automáticamente. <span class="size-guide-selected" id="sizeGuideSelected"></span></p>
+          </div>
+          <div class="size-guide-grid" id="sizeGuideGrid">
+            <button type="button" class="size-card" data-size="S" aria-pressed="false" style="background-image:url('https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784789513/eyJidWNrZXQiOiJkYXRhay1jZG4teHkiLCJrZXkiOiJjb25maWd1cmF0b3ItaW1ncy9jYXJzL2VzLzgwMC9QT1JTQ0hFLzkxMS80ODU3Nl9DT1VQRS0yLURPT1JTL3BvcnNjaGUtOTExLWNvdXBlLWZyb250LXZpZXcuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo4MDAsIm_yuioiv.jpg')">
+              <span class="size-card-content">
+                <span class="size-badge">Talla S</span>
+                <span class="size-card-desc">Autos deportivos, compactos y citycars</span>
+              </span>
+            </button>
+            <button type="button" class="size-card" data-size="M" aria-pressed="false" style="background-image:url('https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784789647/macans_fkwbxc.jpg')">
+              <span class="size-card-content">
+                <span class="size-badge">Talla M</span>
+                <span class="size-card-desc">Sedanes medianos y SUV compactas</span>
+              </span>
+            </button>
+            <button type="button" class="size-card" data-size="L" aria-pressed="false" style="background-image:url('https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784789334/L_mx38aa.jpg')">
+              <span class="size-card-content">
+                <span class="size-badge">Talla L</span>
+                <span class="size-card-desc">Camionetas, pickups y SUV grandes</span>
+              </span>
+            </button>
+            <button type="button" class="size-card" data-size="XL" aria-pressed="false" style="background-image:url('https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784789336/XL_jksls9.jpg')">
+              <span class="size-card-content">
+                <span class="size-badge">Talla XL</span>
+                <span class="size-card-desc">SUV full size, vans y pickups XL</span>
+              </span>
+            </button>
+          </div>
         </div>
 
         <nav class="catalog-nav reveal" aria-label="Categorías del catálogo">
@@ -2343,11 +2850,189 @@ Fecha preferida:
         select.addEventListener('change', updateSelection);
         updateSelection();
 
+        // Si el cliente ya eligió una talla en la guía de arriba, se
+        // preselecciona automáticamente la opción correspondiente.
+        if (window.__applySizeToSelect) {
+          window.__applySizeToSelect(select);
+        }
+
         newActions.appendChild(bookingButton);
         bookingBox.append(label, select, selectedPrice, newActions);
         actions.replaceWith(bookingBox);
       });
     });
 </script>
+  <script>
+    (function(){
+      var v = document.getElementById('heroVideo');
+      if (!v) return;
+      var tryPlay = function(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); };
+      tryPlay();
+      document.addEventListener('DOMContentLoaded', tryPlay);
+      window.addEventListener('pageshow', tryPlay);
+    })();
+  </script>
+
+  <!-- ===== AI CHAT WIDGET ===== -->
+  <button class="ai-chat-fab" id="aiChatFab" aria-label="Abrir chat con asistente virtual" type="button">
+    <span class="ai-chat-fab-ring" aria-hidden="true"></span>
+    <span class="ai-chat-fab-dot" aria-hidden="true"></span>
+    <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" alt="">
+  </button>
+
+  <div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="Chat con asistente virtual de 911 Detailing" aria-hidden="true">
+    <div class="ai-chat-header">
+      <img src="https://res.cloudinary.com/dvvuwigmy/image/upload/f_auto,q_auto/v1784788420/IMG_9084_dr6ntc_jgk6v9.png" alt="">
+      <div class="ai-chat-header-info">
+        <strong>911 Detailing</strong>
+        <span>En línea ahora</span>
+      </div>
+      <button class="ai-chat-close" id="aiChatClose" aria-label="Cerrar chat" type="button">×</button>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages"></div>
+    <form class="ai-chat-input-row" id="aiChatForm">
+      <input type="text" id="aiChatInput" placeholder="Escribí tu mensaje..." autocomplete="off" aria-label="Escribir mensaje" />
+      <button type="submit" id="aiChatSend" aria-label="Enviar mensaje">➤</button>
+    </form>
+  </div>
+
+  <script>
+  (function () {
+    const WHATSAPP_NUMBER = '56941666648';
+    const CHAT_ENDPOINT = '/api/chat';
+
+    const fab = document.getElementById('aiChatFab');
+    const win = document.getElementById('aiChatWindow');
+    const closeBtn = document.getElementById('aiChatClose');
+    const messagesEl = document.getElementById('aiChatMessages');
+    const form = document.getElementById('aiChatForm');
+    const input = document.getElementById('aiChatInput');
+    const sendBtn = document.getElementById('aiChatSend');
+
+    let history = [];      // [{role:'user'|'assistant', content:''}]
+    let collected = { nombre: '', vehiculo: '', servicio: '', fecha: '' };
+    let ready = false;
+    let opened = false;
+    let sending = false;
+
+    function scrollToBottom() {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function addMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = 'ai-msg ' + (role === 'user' ? 'user' : 'bot');
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      scrollToBottom();
+      return div;
+    }
+
+    function addTyping() {
+      const div = document.createElement('div');
+      div.className = 'ai-msg bot typing';
+      div.innerHTML = '<span></span><span></span><span></span>';
+      messagesEl.appendChild(div);
+      scrollToBottom();
+      return div;
+    }
+
+    function buildWhatsappMessage() {
+      const partes = [];
+      partes.push('Hola! Vengo del chat de la web y me gustaría agendar una hora.');
+      if (collected.nombre) partes.push(`Nombre: ${collected.nombre}`);
+      if (collected.vehiculo) partes.push(`Vehículo: ${collected.vehiculo}`);
+      if (collected.servicio) partes.push(`Servicio de interés: ${collected.servicio}`);
+      if (collected.fecha) partes.push(`Fecha / horario preferido: ${collected.fecha}`);
+      return partes.join('\n');
+    }
+
+    function showWhatsappCta() {
+      const box = document.createElement('div');
+      box.className = 'ai-chat-wa-cta';
+      const msg = buildWhatsappMessage();
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      box.innerHTML = `
+        <p>Ya tengo todo lo que necesitaba. Tocá el botón para confirmar tu hora por WhatsApp 👇</p>
+        <a href="${url}" target="_blank" rel="noopener">Continuar por WhatsApp</a>
+      `;
+      messagesEl.appendChild(box);
+      scrollToBottom();
+      input.disabled = true;
+      sendBtn.disabled = true;
+      input.placeholder = 'Continuá la conversación por WhatsApp';
+    }
+
+    async function sendToAI() {
+      const typingEl = addTyping();
+      try {
+        const res = await fetch(CHAT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: history, collected })
+        });
+
+        if (!res.ok) throw new Error('bad response');
+        const data = await res.json();
+
+        typingEl.remove();
+
+        const reply = (data && data.reply) || 'Disculpá, ¿me repetís eso?';
+        addMessage('assistant', reply);
+        history.push({ role: 'assistant', content: reply });
+
+        if (data && data.collected) {
+          collected = { ...collected, ...data.collected };
+        }
+
+        if (data && data.ready && !ready) {
+          ready = true;
+          setTimeout(showWhatsappCta, 350);
+        }
+      } catch (err) {
+        typingEl.remove();
+        addMessage('assistant', 'Uh, se me cortó la conexión. ¿Podés escribirme de nuevo?');
+      } finally {
+        sending = false;
+        sendBtn.disabled = false;
+      }
+    }
+
+    function openChat() {
+      win.classList.add('open');
+      win.setAttribute('aria-hidden', 'false');
+      fab.classList.add('hidden-fab');
+      if (!opened) {
+        opened = true;
+        const greeting = '¡Hola! 👋 Soy el asistente virtual de 911 Detailing. Estoy para ayudarte a agendar tu hora, ¿con quién tengo el gusto?';
+        addMessage('assistant', greeting);
+        history.push({ role: 'assistant', content: greeting });
+      }
+      input.focus();
+    }
+
+    function closeChat() {
+      win.classList.remove('open');
+      win.setAttribute('aria-hidden', 'true');
+      fab.classList.remove('hidden-fab');
+    }
+
+    fab.addEventListener('click', openChat);
+    closeBtn.addEventListener('click', closeChat);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text || sending || ready) return;
+
+      addMessage('user', text);
+      history.push({ role: 'user', content: text });
+      input.value = '';
+      sending = true;
+      sendBtn.disabled = true;
+      sendToAI();
+    });
+  })();
+  </script>
 </body>
 </html>
