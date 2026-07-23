@@ -70,6 +70,44 @@
       background: var(--cream);
     }
 
+    .hero-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      padding: 9px 16px 9px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      text-decoration: none;
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
+    }
+    .hero-rating:hover {
+      background: rgba(255,255,255,.11);
+      border-color: rgba(217,197,165,.4);
+      transform: translateY(-1px);
+    }
+    .hero-rating-g { width: 18px; height: 18px; flex-shrink: 0; }
+    .hero-rating-stars { display: inline-flex; gap: 2px; flex-shrink: 0; }
+    .hero-rating-stars svg { width: 13px; height: 13px; fill: #ffb02e; }
+    .hero-rating-score {
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: .92rem;
+      color: var(--text);
+    }
+    .hero-rating-count {
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    @media (max-width: 560px) {
+      .hero-rating { padding: 7px 12px 7px 9px; gap: 7px; }
+      .hero-rating-count { display: none; }
+    }
+
     h1, h2, h3, p { margin-top: 0; }
     h1, h2, h3 { font-family: "Manrope", sans-serif; }
 
@@ -1647,7 +1685,7 @@
       border-radius: 12px;
       padding: 11px 13px;
       color: var(--text);
-      font-size: .87rem;
+      font-size: 16px;
       outline: none;
     }
     .ai-chat-input-row input:focus { border-color: var(--cream-soft); }
@@ -1907,6 +1945,25 @@
       </video>
       <div class="container hero-content">
         <span class="eyebrow">Detailing automotriz & café · Puerto Varas</span>
+
+        <a class="hero-rating" href="https://maps.app.goo.gl/sHvRkfAVku2w2YaS9?g_st=ic" target="_blank" rel="noopener" aria-label="4,9 de 5 estrellas en Google, 35 reseñas">
+          <svg class="hero-rating-g" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.5H42V20.4H24v7.2h11.3c-1.6 4.7-6.1 8.1-11.3 8.1-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.1-5.1C33.8 6.1 29.2 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l5.9 4.3C13.8 15.5 18.6 12 24 12c3.1 0 5.8 1.1 8 3l5.1-5.1C33.8 6.1 29.2 4 24 4 16.3 4 9.6 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.1 0 9.7-1.9 13.2-5.1l-6.1-5.2C29.2 35.4 26.7 36.2 24 36.2c-5.2 0-9.6-3.3-11.2-8l-6.1 4.7C9.5 39.7 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.5H42V20.4H24v7.2h11.3c-.8 2.3-2.2 4.2-4.2 5.6l6.1 5.2C40.5 35.9 44 30.6 44 24c0-1.2-.1-2.4-.4-3.5z"/>
+          </svg>
+          <span class="hero-rating-stars" aria-hidden="true">
+            <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.4-4.1 6-.7z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.4-4.1 6-.7z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.4-4.1 6-.7z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.4-4.1 6-.7z"/></svg>
+            <svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6-4.4-4.1 6-.7z"/></svg>
+          </span>
+          <span class="hero-rating-score">4.9</span>
+          <span class="hero-rating-count">(35 reseñas en Google)</span>
+        </a>
+
         <h1>Tu vehículo merece <span>el tratamiento correcto.</span></h1>
         <p class="lead">
           Detailing profesional, corrección de pintura y protección cerámica en un estudio creado para cuidar cada detalle. Mientras trabajamos en tu vehículo, disfruta de nuestro café.
@@ -3180,10 +3237,75 @@ Fecha preferida:
     (function(){
       var v = document.getElementById('heroVideo');
       if (!v) return;
-      var tryPlay = function(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); };
+
+      // Aseguramos los atributos clave por si el navegador los ignora en el markup.
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+
+      var attempts = 0;
+      var maxAttempts = 8;
+
+      function tryPlay(){
+        if (!v.paused && !v.ended) return;
+        var p = v.play();
+        if (p && p.catch) {
+          p.catch(function(){
+            // Reintenta con backoff corto: algunos navegadores bloquean el primer intento
+            // hasta que el video termina de decodificar el primer frame.
+            if (attempts < maxAttempts) {
+              attempts++;
+              setTimeout(tryPlay, 250 * attempts);
+            }
+          });
+        }
+      }
+
+      // Disparadores de carga del propio video.
+      ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach(function(evt){
+        v.addEventListener(evt, tryPlay);
+      });
+
+      // Disparadores del ciclo de vida de la página.
       tryPlay();
       document.addEventListener('DOMContentLoaded', tryPlay);
+      window.addEventListener('load', tryPlay);
       window.addEventListener('pageshow', tryPlay);
+
+      // Si el navegador pausa el video al cambiar de pestaña, lo retomamos al volver.
+      document.addEventListener('visibilitychange', function(){
+        if (!document.hidden) tryPlay();
+      });
+      v.addEventListener('pause', function(){
+        if (!document.hidden) tryPlay();
+      });
+
+      // El video queda visible dentro del hero: si algún navegador lo pausa por estar
+      // fuera de foco, lo reactivamos apenas vuelve a la vista.
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){
+            if (entry.isIntersecting) tryPlay();
+          });
+        }, { threshold: 0.1 });
+        io.observe(v);
+      }
+
+      // Última red de seguridad: el primer toque/click/scroll del usuario
+      // en cualquier parte de la página fuerza el arranque si seguía frenado.
+      var unlockEvents = ['touchstart', 'click', 'scroll', 'keydown'];
+      function unlock(){
+        tryPlay();
+        unlockEvents.forEach(function(evt){
+          document.removeEventListener(evt, unlock);
+        });
+      }
+      unlockEvents.forEach(function(evt){
+        document.addEventListener(evt, unlock, { passive: true });
+      });
     })();
   </script>
 
